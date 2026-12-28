@@ -1,5 +1,6 @@
 set -eu
 mkdir -p work
+cp outputs/styles.css work/
 sed '/<\/script>/,$d' outputs/index.html > work/test.html
 cat >> work/test.html <<'JS'
 function check(ok){if(!ok){document.body.innerText="FAIL "+new Error().stack;throw Error("Failed")}}

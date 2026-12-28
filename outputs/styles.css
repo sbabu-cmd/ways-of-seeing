@@ -1,0 +1,626 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  background: #faf7ee;
+  color: #233a30;
+  font:
+    16px Arial,
+    sans-serif;
+  width: 89%;
+  max-width: 1520px;
+}
+header,
+footer,
+nav,
+main,
+button,
+header strong {
+  display: flex;
+  align-items: center;
+}
+header,
+footer,
+main {
+  justify-content: space-between;
+}
+header {
+  height: 96px;
+  border-bottom: 1px solid #233a3045;
+}
+strong {
+  letter-spacing: -0.8px;
+  font-size: 21px;
+  gap: 12px;
+}
+nav {
+  gap: 2.6vw;
+}
+button,
+a {
+  background: none;
+  color: inherit;
+  font: inherit;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 0;
+}
+button:hover,
+a:hover,
+[aria-current="true"] {
+  color: #ba4126;
+}
+svg {
+  width: 45px;
+}
+main {
+  min-height: calc(100svh - 200px);
+  padding: 4vh 0;
+}
+article {
+  width: 46%;
+}
+small,
+figcaption {
+  font: 12px monospace;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+small,
+i {
+  color: #b84227;
+}
+h1 {
+  font:
+    normal clamp(78px, 8.9vw, 155px)/0.9 "Times New Roman",
+    serif;
+  letter-spacing: -0.065em;
+  margin: 0.26em 0;
+}
+p {
+  font-size: clamp(17px, 1.35vw, 22px);
+  line-height: 1.55;
+  max-width: 37ch;
+  text-wrap: pretty;
+}
+article button {
+  margin-top: 32px;
+  gap: 24px;
+  border-bottom: 1px solid;
+  padding-bottom: 7px;
+}
+figure {
+  margin: 0;
+  width: min(51%, 68vh);
+  text-align: center;
+}
+canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+figcaption {
+  margin-top: 15px;
+  font-size: 10px;
+}
+footer {
+  border-top: 1px solid #233a3045;
+  min-height: 100px;
+}
+footer nav button {
+  gap: 9px;
+}
+b {
+  font: 11px monospace;
+}
+#arrows button {
+  border: 1px solid;
+  border-radius: 100%;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  font-size: 22px;
+}
+#arrows {
+  gap: 10px;
+}
+dialog {
+  background: #faf7ee;
+  color: inherit;
+  border: 0;
+  width: min(530px, 92%);
+  padding: 36px;
+}
+dialog::backdrop {
+  background: #152a22a6;
+}
+dialog button {
+  float: right;
+  font-size: 26px;
+}
+h2 {
+  font: italic 46px Georgia;
+  margin: 15px 0;
+}
+dialog p {
+  font-size: 16px;
+}
+dialog a {
+  text-decoration: underline;
+}
+@media (max-width: 800px) {
+  header {
+    height: 72px;
+    font-size: 14px;
+  }
+  strong {
+    font-size: 17px;
+    gap: 5px;
+  }
+  svg {
+    width: 29px;
+  }
+  main {
+    flex-direction: column;
+    padding: 30px 0;
+    gap: 25px;
+  }
+  article {
+    width: 100%;
+  }
+  figure {
+    width: min(90%, 420px);
+  }
+  h1 {
+    font-size: clamp(50px, 11vw, 78px);
+  }
+  h1 br {
+    display: none;
+  }
+  p {
+    font-size: 16px;
+    margin: 10px 0;
+  }
+  article button {
+    margin-top: 16px;
+  }
+  footer {
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 20px 0;
+  }
+  footer nav {
+    width: 100%;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+  #arrows {
+    width: auto;
+  }
+  footer small {
+    order: 1;
+  }
+  footer b {
+    display: none;
+  }
+}
+body {
+  overflow-x: clip;
+}
+figure {
+  position: relative;
+}
+figure:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 28px;
+  border-radius: 100%;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.73' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.9' d='M0 0H200V200H0Z'/%3E%3C/svg%3E")
+    0 0/190px;
+  mix-blend-mode: multiply;
+  opacity: 0.36;
+  pointer-events: none;
+}
+canvas {
+  touch-action: pan-y;
+}
+main {
+  touch-action: pan-y;
+}
+#tabs {
+  flex-direction: row;
+}
+#tabs button:nth-child(2) {
+  order: -1;
+}
+#land button {
+  left: var(--a);
+  top: var(--b);
+}
+#land.mapped button {
+  left: var(--x);
+  top: var(--y);
+}
+#atlas {
+  min-height: 100svh;
+  padding: 7vh 0;
+  border-top: 1px solid #203e3344;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#atlas h2 {
+  font: normal clamp(50px, 6vw, 100px)/1 Georgia;
+  letter-spacing: -0.06em;
+  margin: 22px 0;
+}
+#spread {
+  display: grid;
+  grid-template-columns: 65% 32%;
+  gap: 3%;
+  align-items: center;
+  margin: 30px 0;
+}
+#land {
+  position: relative;
+  aspect-ratio: 100/64;
+}
+#land svg {
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+#land button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 3.6%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #203e33 43%, transparent 46%);
+  border-radius: 50%;
+  transition:
+    top 1.35s,
+    left 1.35s,
+    width 1s;
+}
+#land.mapped svg {
+  opacity: 1;
+}
+#land.mapped button {
+  width: 2.7%;
+  background: radial-gradient(
+    circle,
+    #244939 30%,
+    #faf7ee 33% 40%,
+    transparent 44%
+  );
+}
+#land.mapped button:is(:hover, :focus, [aria-pressed="true"]) {
+  background: radial-gradient(
+    circle,
+    #c74221 40%,
+    #fff 43% 50%,
+    #c74221 53% 62%,
+    transparent 65%
+  );
+  z-index: 2;
+}
+aside {
+  border-left: 1px solid #203e3344;
+  padding-left: 2.5vw;
+}
+select {
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  font: clamp(21px, 2.3vw, 40px) Georgia;
+  margin: 16px 0 22px;
+}
+aside p {
+  border-top: 1px solid #203e3333;
+  padding-top: 15px;
+  margin: 15px 0;
+}
+aside small {
+  display: block;
+  margin-bottom: 5px;
+}
+#atlas nav {
+  justify-content: space-between;
+}
+#atlas > p {
+  max-width: 65ch;
+  margin: 0;
+}
+@media (max-width: 800px) {
+  #spread {
+    grid-template-columns: 100%;
+    gap: 26px;
+  }
+  aside {
+    padding: 0;
+    border: none;
+  }
+  header nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+  #atlas nav {
+    font-size: 14px;
+  }
+  aside p {
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #land * {
+    transition: none !important;
+  }
+}
+h1,
+#atlas h2,
+dialog h2 {
+  font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: -0.075em;
+}
+h1 {
+  font-size: clamp(65px, 8.3vw, 145px);
+  line-height: 0.98;
+}
+@media (max-width: 800px) {
+  h1 {
+    font-size: 10.6vw;
+  }
+}
+#tabs button[aria-current="true"]:before {
+  content: "";
+  background: currentColor;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+[hidden] {
+  display: none !important;
+}
+figure:after {
+  pointer-events: none;
+}
+figure .target {
+  position: absolute;
+  width: 30%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 3;
+}
+figure .target:hover,
+figure .target:focus-visible {
+  outline: 1px solid #ba4126;
+  outline-offset: 4px;
+}
+figure {
+  --caption: 27px;
+}
+figcaption {
+  height: 12px;
+}
+.target:nth-last-child(-n + 3) {
+  margin-top: -17px;
+}
+.target:last-child {
+  margin-top: -5px;
+}
+#project {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1;
+  pointer-events: none;
+  z-index: 4;
+}
+#project svg {
+  width: 100%;
+}
+#project div {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48%;
+  padding: 3%;
+  font: clamp(12px, 1.12vw, 18px)/1.35 Arial;
+  background: #faf7ee;
+  border: 1px solid #203e3366;
+  box-shadow: 0 6px 24px #203e3314;
+}
+#project strong {
+  display: block;
+  color: #ad4127;
+  font-size: 1.1em;
+  margin-bottom: 5px;
+}
+@media (max-width: 650px) {
+  #project div {
+    width: 61%;
+  }
+}
+#atlas {
+  padding: 3vh 0;
+  border: 0;
+  text-align: center;
+}
+#atlas h2 {
+  font-size: clamp(34px, 5vw, 68px);
+  margin: 10px 0;
+}
+#atlas > p {
+  margin: 0 auto;
+  font-size: 16px;
+}
+#spread {
+  position: relative;
+  display: block;
+  margin: 18px auto;
+  width: min(100%, 96svh);
+}
+#land svg {
+  display: block;
+}
+#note {
+  position: absolute;
+  text-align: left;
+  background: #fffdf5;
+  border: 1px solid #203e3350;
+  box-shadow: 0 9px 35px #203e3326;
+  padding: 18px;
+  width: min(285px, 100%);
+  z-index: 6;
+  border-radius: 12px;
+}
+#dismiss {
+  float: right;
+  font-size: 24px;
+  line-height: 18px;
+}
+#note select {
+  font: 600 19px Arial;
+  margin: 9px 0;
+  letter-spacing: -0.6px;
+}
+#note p {
+  font: 15px/1.3 Arial;
+  padding-top: 8px;
+  margin: 8px 0;
+}
+#note small {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+#entries p small {
+  font:
+    600 16px/1.15 Georgia,
+    serif;
+  text-transform: none;
+  letter-spacing: -0.3px;
+  color: #994026;
+}
+#note nav {
+  font-size: 13px;
+  margin-top: 14px;
+  color: #ad4127;
+}
+@media (max-width: 575px) {
+  #spread {
+    margin: 100px auto;
+  }
+  #note {
+    padding: 12px;
+  }
+  #note p {
+    font-size: 13px;
+    padding: 4px 0;
+    margin: 3px 0;
+  }
+  #note p small {
+    display: inline-block;
+    width: 78px;
+    margin: 0;
+  }
+  #note nav {
+    margin-top: 7px;
+  }
+}
+#land button,
+#land.mapped button {
+  background: #203e33;
+  transition: none;
+  z-index: 2;
+}
+#land button:before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 100%;
+}
+#land.mapped button:is(:hover, :focus, [aria-pressed="true"]) {
+  background: #c74221;
+  box-shadow:
+    0 0 0 2px #faf7ee,
+    0 0 0 3px #c74221;
+  z-index: 3;
+}
+#land svg {
+  transition: none;
+}
+#atlas {
+  min-height: 100dvh;
+}
+footer {
+  position: relative;
+  z-index: 3;
+}
+footer button {
+  background: #faf7ee;
+}
+
+article {
+  position: relative;
+}
+article > :is(h1, p, button),
+.peek {
+  transition:
+    opacity 0.23s,
+    transform 0.32s;
+}
+.peek {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(var(--from, 14px));
+}
+.peek strong {
+  font:
+    600 clamp(43px, 7vw, 116px)/1 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.075em;
+}
+.peek span {
+  color: #b84227;
+  font-weight: 600;
+}
+article.previewing > :is(h1, p, button) {
+  opacity: 0;
+  transform: translateX(calc(-1 * var(--from)));
+}
+article.previewing .peek {
+  opacity: 1;
+  transform: none;
+}
+#tabs button {
+  padding: 12px 0;
+  transition:
+    color 0.2s,
+    transform 0.2s;
+}
+#tabs button:is(:hover, :focus-visible) {
+  color: #ba4126;
+  transform: translateY(-3px);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  article *,
+  #tabs button {
+    transition: none !important;
+  }
+}
