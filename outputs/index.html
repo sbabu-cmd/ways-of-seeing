@@ -368,7 +368,11 @@
         transition: none !important;
       }
     }
-  </style>
+  h1,#atlas h2,dialog h2{font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;font-weight:600;font-style:normal;letter-spacing:-.075em}
+h1{font-size:clamp(65px,8.3vw,145px);line-height:.98}
+@media(max-width:800px){h1{font-size:10.6vw}}
+#tabs button[aria-current=true]:before{content:"";background:currentColor;width:7px;height:7px;border-radius:50%}
+</style>
   <header>
     <strong
       ><svg
@@ -391,7 +395,7 @@
   </header>
   <main>
     <article>
-      <small id="label"></small>
+      
       <h1 id="titleText"></h1>
       <p id="desc"></p>
       <button id="more"></button>
@@ -421,7 +425,7 @@
 
   <section id="atlas">
     <small>Field notes / sample itinerary</small>
-    <h2>Out of <i>office</i></h2>
+    <h2>Out of office</h2>
     <p>
       I’ve visited around 30 U.S. national parks. Pick a dot to see how I’d pair
       a trail, a food stop and a song. These trips are examples.
@@ -458,7 +462,7 @@
     const rooms = [
       [
         "Kaleidoscope",
-        "Ways of <br><i>Seeing</i>",
+        "Ways of <br>Seeing",
         "I’m Sanmita, a cognitive science student at UC San Diego. Welcome to my little museum of perception.",
         "Meet me",
         "Hover to twist · drag on touch",
@@ -468,7 +472,7 @@
       ],
       [
         "Closure",
-        "In the <br><i>gaps</i>",
+        "In the <br>gaps",
         "Can you see the triangle? Your mind fills in edges I never drew. Turn the three circles and watch it disappear.",
         "Selected work",
         "Drag sideways to break the illusion",
@@ -479,7 +483,7 @@
       ],
       [
         "Proximity",
-        "On the <br><i>move</i>",
+        "On the <br>move",
         "Thirty dots for roughly thirty U.S. national parks I’ve visited. Change the spacing and watch the same dots become rows or columns.",
         "Map the dots",
         "Drag sideways to regroup the dots",
@@ -506,7 +510,7 @@
     }
     rooms.forEach(([name], i) => {
       let btn = document.createElement("button");
-      btn.innerHTML = "<b>0" + (i + 1) + "</b>" + name;
+      btn.innerHTML = name;
       btn.onclick = () => selectRoom(i);
       tabs.append(btn);
     });
@@ -569,7 +573,6 @@
       room = (i + 3) % 3;
       t = turns[room];
       let [name, title, text, action, instruction] = rooms[room];
-      label.textContent = "Fig. 0" + (room + 1) + "  /  " + name;
       titleText.innerHTML = title;
       desc.textContent = text;
       hint.textContent = instruction + "  ↔";
