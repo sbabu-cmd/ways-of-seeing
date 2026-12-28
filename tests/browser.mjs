@@ -1,0 +1,90 @@
+import { chromium } from "playwright-core";
+import axe from "axe-core";
+import assert from "node:assert/strict";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { readFileSync } from "node:fs";
+const browser = await chromium.launch(
+  process.env.CHROME_BIN
+    ? { executablePath: process.env.CHROME_BIN }
+    : { channel: "chrome" },
+);
+try {
+  for (const [width, height] of [
+    [320, 640],
+    [390, 844],
+    [1440, 930],
+  ]) {
+    const page = await browser.newPage({
+      viewport: { width, height },
+      isMobile: width < 600,
+      hasTouch: width < 600,
+    });
+    page.setDefaultTimeout(5000);
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto(pathToFileURL(resolve("outputs/index.html")).href);
+    await page.evaluate(
+      "(()=>{" + readFileSync("tests/gallery.js", "utf8") + "})()",
+    );
+    await page.reload();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addScriptTag({ content: axe.source });
+    const key = (k) => page.keyboard.press(k);
+    const focus = () => page.evaluate(() => document.activeElement.id);
+    async function audit() {
+      const problems = await page.evaluate(async () =>
+        (await axe.run()).violations.map((v) => [
+          v.id,
+          v.nodes.map((n) => n.target),
+        ]),
+      );
+      assert.deepEqual(problems, []);
+    }
+    assert.match(
+      await page.locator("main").ariaSnapshot(),
+      /button "Turn the kaleidoscope"/,
+    );
+    await audit();
+    await key("Tab");
+    assert.equal(await focus(), "aboutButton");
+    await key("Enter");
+    await page.getByRole("dialog", { name: "About me" }).waitFor();
+    await key("Escape");
+    assert.equal(await focus(), "aboutButton");
+    await page.locator("canvas").focus();
+    await page.mouse.move(30, 300);
+    await page.locator("canvas").hover();
+    assert.equal(await page.evaluate(() => t), 0);
+    await key("Enter");
+    assert.notEqual(await page.evaluate(() => t), 0);
+    await key("ArrowLeft");
+    assert.equal(await page.evaluate(() => stage.getAnimations().length), 0);
+    await key("Tab");
+    await key("Enter");
+    await page.locator("#project").waitFor();
+    await audit();
+    await page.locator("#parksButton").focus();
+    await key("Enter");
+    assert.equal(await focus(), "parksHeading");
+    await page.waitForSelector("#land.mapped");
+    await key("Tab");
+    assert.equal(await focus(), "browse");
+    await key("Enter");
+    assert.equal(await focus(), "park");
+    assert.match(
+      await page.locator("#note").ariaSnapshot(),
+      /combobox "Choose a park"/,
+    );
+    await page.selectOption("#park", { label: "Rocky Mountain" });
+    assert.match(await page.locator("#entries").innerText(), /Emerald Lake/);
+    await audit();
+    await key("Escape");
+    assert.equal(await focus(), "browse");
+    assert.deepEqual(errors, []);
+    console.log("PASS", width, height);
+    await page.close();
+  }
+} finally {
+  await browser.close();
+}
