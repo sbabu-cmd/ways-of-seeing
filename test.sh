@@ -1,7 +1,9 @@
 set -eu
 mkdir -p work
 cp outputs/styles.css work/
-sed '/<\/script>/,$d' outputs/index.html > work/test.html
+sed '/<script src=/,$d' outputs/index.html > work/test.html
+echo '<script src="gallery.js"></script><script>' >> work/test.html
+cp outputs/gallery.js work/
 cat >> work/test.html <<'JS'
 function check(ok){if(!ok){document.body.innerText="FAIL "+new Error().stack;throw Error("Failed")}}
 check(tabs.children.length===3)
