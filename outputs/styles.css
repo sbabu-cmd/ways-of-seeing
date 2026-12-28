@@ -647,3 +647,98 @@ article.previewing .peek {
     transform: none;
   }
 }
+@media (max-width: 800px) {
+  main {
+    min-height: 0;
+    padding: 24px 0;
+    gap: 20px;
+  }
+  header nav button,
+  header nav a,
+  footer button,
+  #atlas nav button {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+  footer {
+    gap: 4px;
+    padding: 8px 0;
+  }
+  #tabs {
+    order: -1;
+  }
+  #tabs button {
+    font-size: clamp(12px, 3.5vw, 15px);
+  }
+  #atlas {
+    padding: 20px 0;
+  }
+  #spread {
+    margin: 8px auto 0;
+    padding-bottom: 242px;
+  }
+  #land {
+    max-width: 490px;
+    margin: auto;
+  }
+  #note {
+    top: auto !important;
+    bottom: 4px;
+    left: 50% !important;
+    transform: translateX(-50%);
+    width: min(100%, 400px);
+    padding: 12px;
+  }
+  #note p {
+    display: grid;
+    grid-template-columns: 82px 1fr;
+    gap: 6px;
+    font-size: 14px;
+    padding: 5px 0;
+    margin: 0;
+  }
+  #entries p small {
+    width: auto;
+    font-size: 15px;
+    margin: 0;
+  }
+  #note nav {
+    margin-top: 0;
+  }
+  #note select {
+    font-size: 17px;
+    margin: 6px 0;
+  }
+  #dismiss {
+    width: 36px;
+    height: 32px;
+    justify-content: center;
+  }
+  #atlas > nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+  #project div {
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  header {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 14px;
+  }
+  header nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #spread {
+    padding-bottom: 264px;
+  }
+  #project div {
+    font-size: 12px;
+    width: 68%;
+  }
+}

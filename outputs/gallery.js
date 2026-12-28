@@ -4,7 +4,9 @@ const rooms = [
     "Ways of <br>Seeing",
     "I’m Sanmita. I study cognitive science with a minor in computer science at UC San Diego.",
     "Meet me",
-    "Hover to twist · drag on touch",
+    matchMedia("(pointer: coarse)").matches
+      ? "Drag to twist"
+      : "Hover to twist · drag on touch",
     "About me",
     "I like figuring out where people lose time, then building tools to give some of it back.",
     "Away from my laptop, I’m usually listening to music, trying a new recipe or planning a hike.",
