@@ -372,6 +372,19 @@
 h1{font-size:clamp(65px,8.3vw,145px);line-height:.98}
 @media(max-width:800px){h1{font-size:10.6vw}}
 #tabs button[aria-current=true]:before{content:"";background:currentColor;width:7px;height:7px;border-radius:50%}
+[hidden]{display:none!important}
+figure:after{pointer-events:none}
+figure .target{position:absolute;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:3}
+figure .target:hover,figure .target:focus-visible{outline:1px solid #ba4126;outline-offset:4px}
+figure{--caption:27px}
+figcaption{height:12px}
+.target:nth-last-child(-n+3){margin-top:-17px}
+.target:last-child{margin-top:-5px}
+#project{position:absolute;inset:0 0 auto;aspect-ratio:1;pointer-events:none;z-index:4}
+#project svg{width:100%}
+#project div{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);width:48%;padding:3%;font:clamp(12px,1.12vw,18px)/1.35 Arial;background:#faf7ee;border:1px solid #203e3366;box-shadow:0 6px 24px #203e3314}
+#project strong{display:block;color:#ad4127;font-size:1.1em;margin-bottom:5px}
+@media(max-width:650px){#project div{width:61%}}
 </style>
   <header>
     <strong
@@ -473,9 +486,9 @@ h1{font-size:clamp(65px,8.3vw,145px);line-height:.98}
       [
         "Closure",
         "In the <br>gaps",
-        "Can you see the triangle? Your mind fills in edges I never drew. Turn the three circles and watch it disappear.",
+        "Can you see the triangle? Your mind fills in edges I never drew. Press any circle to break the illusion and uncover a project.",
         "Selected work",
-        "Drag sideways to break the illusion",
+        "Pick a circle · press again to reset",
         "Selected work",
         "<b>01 / CORNELL LAB OF ORNITHOLOGY · LEVELSHIFT</b><br>I organized a knowledge hub across 14 centers. Searches that took over 15 minutes now take under two.",
         "<b>02 / UC SAN DIEGO</b><br>I automated peer review grading, bringing a one-hour batch down to 15 minutes.",
@@ -571,6 +584,9 @@ h1{font-size:clamp(65px,8.3vw,145px);line-height:.98}
         );
       }
       room = (i + 3) % 3;
+cancelAnimationFrame(spin)
+opening=0;active=-1;project.hidden=true
+targets.forEach(b=>{b.hidden=room!==1;b.setAttribute("aria-pressed","false")})
       t = turns[room];
       let [name, title, text, action, instruction] = rooms[room];
       titleText.innerHTML = title;
@@ -617,7 +633,40 @@ h1{font-size:clamp(65px,8.3vw,145px);line-height:.98}
       );
       ctx.restore();
     }
-    function draw() {
+    let opening=0,active=-1,spin
+const figure=canvas.parentElement
+const project=document.createElement("div")
+project.id="project"
+project.setAttribute("aria-live","polite")
+figure.append(project)
+const targets=[[78.2,66.3],[21.8,66.3],[50,17.4]].map(([x,y],i)=>{
+const b=document.createElement("button")
+b.className="target"
+b.style.cssText="left:"+x+"%;top:"+y+"%"
+b.setAttribute("aria-label",["Cornell Lab","UC San Diego","Gaming markets"][i])
+b.onclick=()=>openWork(active===i?-1:i)
+figure.append(b)
+return b
+})
+function openWork(i){
+active=i
+targets.forEach((b,j)=>b.setAttribute("aria-pressed",i===j))
+project.hidden=i<0
+if(i>=0){
+const [x,y]=[[78,66],[22,66],[50,17]][i]
+project.innerHTML='<svg viewBox="0 0 100 100"><path stroke="#b84227" stroke-width=".45" d="M50 46 L'+x+' '+y+'"/><circle cx="'+x+'" cy="'+y+'" r="1.25" fill="#b84227"/></svg><div><strong>'+targets[i].ariaLabel+'</strong>'+rooms[1][6+i].split("<br>")[1]+'</div>'
+}
+cancelAnimationFrame(spin)
+let from=opening,begin=performance.now()
+function step(now){
+let f=reduced.matches?1:Math.min(1,(now-begin)/460)
+opening=from+((i<0?0:1)-from)*(1-(1-f)**3)
+draw()
+if(f<1)spin=requestAnimationFrame(step)
+}
+step(begin)
+}
+function draw() {
       ctx.setTransform(2, 0, 0, 2, 700, 700);
       ctx.clearRect(-350, -350, 700, 700);
       if (room === 0) {
@@ -697,7 +746,7 @@ h1{font-size:clamp(65px,8.3vw,145px);line-height:.98}
           ctx.rotate(tau / 3);
           ctx.save();
           ctx.translate(0, -228);
-          ctx.rotate(t);
+          ctx.rotate(t + opening * Math.PI * (i===1?-1:1));
           ctx.fillStyle = [green, red, green][i];
           ctx.beginPath();
           ctx.moveTo(0, 0);
