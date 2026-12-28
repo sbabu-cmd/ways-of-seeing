@@ -405,6 +405,17 @@ figcaption{height:12px}
 footer{position:relative;z-index:3}
 footer button{background:#faf7ee}
 
+
+article{position:relative}
+article> :is(h1,p,button),.peek{transition:opacity .23s,transform .32s}
+.peek{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transform:translateX(var(--from,14px))}
+.peek strong{font:600 clamp(43px,7vw,116px)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.075em}
+.peek span{color:#b84227;font-weight:600}
+article.previewing> :is(h1,p,button){opacity:0;transform:translateX(calc(-1 * var(--from)))}
+article.previewing .peek{opacity:1;transform:none}
+#tabs button{padding:12px 0;transition:color .2s,transform .2s}
+#tabs button:is(:hover,:focus-visible){color:#ba4126;transform:translateY(-3px);text-decoration:underline;text-underline-offset:6px}
+@media(prefers-reduced-motion:reduce){article *,#tabs button{transition:none!important}}
 </style>
   <header>
     <strong
@@ -540,9 +551,27 @@ footer button{background:#faf7ee}
         '<a href="https://github.com/sbabu-cmd">GitHub ↗</a>';
       dialog.showModal();
     }
+
+    const intro=document.querySelector("article")
+    const peek=document.createElement("div")
+    peek.className="peek"
+    peek.setAttribute("aria-hidden","true")
+    intro.append(peek)
+    function clearPreview(){intro.classList.remove("previewing")}
+    function previewExhibit(i){
+      if(room===i)return clearPreview()
+      const right=[1,0,2].indexOf(i)>[1,0,2].indexOf(room)
+      intro.style.setProperty("--from",right?"14px":"-14px")
+      const cues=["Turn a mosaic with your cursor.","Open the circles to explore my work.","Follow thirty dots to a map of national parks."]
+      peek.innerHTML="<strong>"+rooms[i][0]+"</strong><p>"+cues[i]+"</p><span>"+(right?"Explore →":"← Explore")+"</span>"
+      intro.classList.add("previewing")
+    }
     rooms.forEach(([name], i) => {
       let btn = document.createElement("button");
       btn.innerHTML = name;
+      btn.onpointerenter=e=>{if(e.pointerType==="mouse")previewExhibit(i)}
+      btn.onfocus=()=>{if(btn.matches(":focus-visible"))previewExhibit(i)}
+      btn.onblur=btn.onpointerleave=clearPreview
       btn.onclick = () => selectRoom(i);
       tabs.append(btn);
     });
@@ -573,6 +602,7 @@ footer button{background:#faf7ee}
     };
     const turns = [0, 0, 0];
     function selectRoom(i) {
+      clearPreview()
       let dir = (i - room + 3) % 3 === 1 ? -1 : 1;
       turns[room] = t;
       if ((i + 3) % 3 !== room && !reduced.matches) {

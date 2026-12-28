@@ -2,8 +2,10 @@ set -eu
 mkdir -p work
 sed '/<\/script>/,$d' outputs/index.html > work/test.html
 cat >> work/test.html <<'JS'
-function check(ok){if(!ok)throw Error('Failed')}
+function check(ok){if(!ok){document.body.innerText="FAIL "+new Error().stack;throw Error("Failed")}}
 check(tabs.children.length===3)
+check(desc.textContent.includes("minor in computer science")&&!rooms[0][6].includes("minor"))
+const proximity=tabs.children[2];proximity.dispatchEvent(new PointerEvent("pointerenter",{pointerType:"mouse"}));check(room===0&&intro.classList.contains("previewing")&&peek.textContent.includes("Proximity"));proximity.dispatchEvent(new PointerEvent("pointerleave"));check(!intro.classList.contains("previewing"))
 selectRoom(-1);check(room===2)
 for(let i=0;i<3;i++){
  tabs.children[i].click()
