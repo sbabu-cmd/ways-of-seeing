@@ -18,22 +18,22 @@
         <circle cx="26" cy="16" r="5" fill="#bd472a" stroke="none" /></svg
       >Sanmita Babu</strong
     >
-    <nav>
-      <button onclick="show(0)">About</button
-      ><button onclick="visit()">Parks</button
-      ><button onclick="show(1)">Work</button
+    <nav aria-label="Portfolio">
+      <button id="aboutButton">About</button
+      ><button id="parksButton">Parks</button
+      ><button id="workButton">Work</button
       ><a href="https://github.com/sbabu-cmd">GitHub ↗</a>
     </nav>
   </header>
   <main>
     <article>
       
-      <h1 id="titleText"></h1>
+      <h1 tabindex="-1" aria-live="polite" id="titleText"></h1>
       <p id="desc"></p>
       <button id="more"></button>
     </article>
     <figure>
-      <canvas
+      <canvas role="button"
         width="1400"
         height="1400"
         tabindex="0"
@@ -43,24 +43,25 @@
     </figure>
   </main>
   <footer>
-    <button onclick="visit()"><small>Field notes ↓</small></button>
-    <nav id="tabs"></nav>
-    <nav id="arrows">
-      <button aria-label="Previous" onclick="selectRoom(room + 1)">←</button
-      ><button aria-label="Next" onclick="selectRoom(room - 1)">→</button>
+    <button id="fieldNotes"><small>Field notes ↓</small></button>
+    <nav aria-label="Exhibits" id="tabs"></nav>
+    <nav aria-label="Change exhibit" id="arrows">
+      <button aria-label="Previous" id="previousExhibit">←</button
+      ><button aria-label="Next" id="nextExhibit">→</button>
     </nav>
   </footer>
-  <dialog>
-    <button aria-label="Close" onclick="this.parentNode.close()">×</button>
+  <dialog aria-labelledby="dialogTitle">
+    <button aria-label="Close" id="closeDialog">×</button>
     <section></section>
   </dialog>
 
-  <section id="atlas">
+  <section id="atlas" aria-labelledby="parksHeading">
     <small>Sample trips</small>
-    <h2>National parks</h2>
+    <h2 id="parksHeading" tabindex="-1">National parks</h2>
     <p>
       Pick a park for a hike, a food stop and a song.
     </p>
+    <button id="browse">Browse all parks</button>
     <div id="spread">
       <div id="land">
         <svg viewBox="0 0 1000 640" aria-hidden="true">
@@ -72,19 +73,19 @@
           />
         </svg>
       </div>
-      <aside id="note" hidden><button id="dismiss" aria-label="Close park">×</button>
+      <aside id="note" aria-label="Park details" hidden><button id="dismiss" aria-label="Close park">×</button>
         <small id="counter"></small
         ><select id="park" aria-label="Choose a park"></select>
         <div id="entries" aria-live="polite"></div>
-        <nav>
-          <button onclick="choose(current - 1)">← Previous</button
-          ><button onclick="choose(current + 1)">Next park →</button>
+        <nav aria-label="Trip notes">
+          <button id="previousPark">← Previous</button
+          ><button id="nextPark">Next park →</button>
         </nav>
       </aside>
     </div>
-    <nav>
+    <nav aria-label="Return to gallery">
       <button id="replay">↑ Back to dots</button
-      ><button onclick="scrollTo({ top: 0, behavior: motion() })">
+      ><button id="returnToGallery">
         Back to exhibits ↑
       </button>
     </nav>

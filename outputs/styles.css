@@ -624,3 +624,26 @@ article.previewing .peek {
     transition: none !important;
   }
 }
+:focus-visible {
+  outline: 3px solid #aa361e;
+  outline-offset: 4px;
+}
+#browse {
+  margin: 12px auto 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+  article.previewing > :is(h1, p, button),
+  #tabs button:is(:hover, :focus-visible) {
+    transform: none;
+  }
+}

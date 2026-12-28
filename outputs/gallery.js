@@ -40,7 +40,7 @@ let room = 0,
 function show(i) {
   let [, , , , , heading, ...notes] = rooms[i];
   dialog.querySelector("section").innerHTML =
-    "<h2>" +
+    '<h2 id="dialogTitle">' +
     heading +
     "</h2>" +
     notes.map((x) => "<p>" + x + "</p>").join("") +
@@ -157,8 +157,18 @@ function selectRoom(i) {
   t = turns[room];
   let [name, title, text, action, instruction] = rooms[room];
   titleText.innerHTML = title;
+  canvas.setAttribute(
+    "aria-label",
+    [
+      "Turn the kaleidoscope",
+      "Rotate the circles around the implied triangle",
+      "Switch thirty dots between rows and columns",
+    ][room],
+  );
+  canvas.setAttribute("aria-describedby", "hint");
   desc.textContent = text;
-  hint.textContent = instruction + "  ↔";
+  hint.textContent =
+    reduced.matches && !room ? "Tap or press Space to turn" : instruction;
   more.innerHTML = action + (room === 2 ? " ↓" : " ↗");
   more.onclick = room === 2 ? visit : () => show(room);
   Array.from(tabs.children).forEach((el, j) =>
@@ -367,6 +377,7 @@ canvas.onpointerdown = (e) => {
 let hoverX, hoverY, frame;
 canvas.onpointerleave = () => (hoverX = undefined);
 canvas.onpointermove = (e) => {
+  if (reduced.matches && !e.buttons) return;
   if (room === 0 && e.pointerType === "mouse" && !e.buttons) {
     if (hoverX !== undefined) {
       t +=
@@ -403,7 +414,7 @@ document.onkeydown = (e) => {
     return;
   if (e.key === "ArrowRight" || e.key === "ArrowLeft")
     selectRoom(room + (e.key === "ArrowRight" ? -1 : 1));
-  if (e.target === canvas && e.key === " ") {
+  if (e.target === canvas && ["Enter", " "].includes(e.key)) {
     e.preventDefault();
     t += room === 2 ? Math.PI : 1;
     draw();
@@ -686,6 +697,7 @@ const parks = [
 let current = 0;
 const motion = () => (reduced.matches ? "instant" : "smooth");
 function visit() {
+  parksHeading.focus({ preventScroll: true });
   atlas.scrollIntoView({ behavior: motion() });
 }
 function choose(i) {
@@ -693,6 +705,8 @@ function choose(i) {
   const [name, state, x, y, ...items] = parks[current];
   counter.textContent =
     String(current + 1).padStart(2, "0") + " / 30  ·  " + state;
+  const openingNote = note.hidden;
+  if (openingNote) returnFocus = document.activeElement;
   note.hidden = false;
   park.selectedIndex = current;
   entries.innerHTML = items
@@ -706,8 +720,11 @@ function choose(i) {
     )
     .join("");
   positionNote();
+  if (openingNote) park.focus({ preventScroll: true });
   pins.forEach((pin, j) => pin.setAttribute("aria-pressed", current === j));
 }
+let returnFocus;
+browse.onclick = () => choose(current);
 const pins = parks.map(([name, state, x, y], i) => {
   park.add(new Option(name));
   const pin = document.createElement("button");
@@ -722,7 +739,10 @@ const pins = parks.map(([name, state, x, y], i) => {
 });
 park.onchange = () => choose(park.selectedIndex);
 dismiss.onclick = () => {
+  if (note.hidden) return;
+  const restore = note.contains(document.activeElement);
   note.hidden = true;
+  if (restore) returnFocus?.focus({ preventScroll: true });
   pins.forEach((p) => p.setAttribute("aria-pressed", "false"));
 };
 document.addEventListener("keydown", (e) => {
@@ -780,6 +800,7 @@ function positionPins() {
   figure.style.opacity = fadeOut;
   for (const el of atlas.querySelectorAll(":scope > :is(small,h2,p)"))
     el.style.opacity = traveling ? Math.max(0, 4 * p - 3) : 1;
+  land.inert = !ready;
   land.classList.toggle("mapped", ready);
   if (!ready && !note.hidden) dismiss.click();
   land.querySelector("svg").style.opacity = Math.max(0, 2 * u - 1);
@@ -822,7 +843,42 @@ addEventListener("resize", follow);
 replay.onclick = () => {
   dismiss.click();
   if (room !== 2) selectRoom(2);
-  scrollTo({ top: 0, behavior: motion() });
+  backToGallery();
 };
+function backToGallery() {
+  titleText.focus({ preventScroll: true });
+  scrollTo({ top: 0, behavior: motion() });
+}
 selectRoom(0);
 positionPins();
+
+document.getElementById("aboutButton").onclick = function () {
+  show(0);
+};
+document.getElementById("parksButton").onclick = function () {
+  visit();
+};
+document.getElementById("workButton").onclick = function () {
+  show(1);
+};
+document.getElementById("fieldNotes").onclick = function () {
+  visit();
+};
+document.getElementById("previousExhibit").onclick = function () {
+  selectRoom(room + 1);
+};
+document.getElementById("nextExhibit").onclick = function () {
+  selectRoom(room - 1);
+};
+document.getElementById("closeDialog").onclick = function () {
+  this.parentNode.close();
+};
+document.getElementById("previousPark").onclick = function () {
+  choose(current - 1);
+};
+document.getElementById("nextPark").onclick = function () {
+  choose(current + 1);
+};
+document.getElementById("returnToGallery").onclick = function () {
+  backToGallery();
+};
