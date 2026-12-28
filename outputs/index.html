@@ -397,6 +397,14 @@ figcaption{height:12px}
 #note small{font-size:10px;letter-spacing:1px}
 #note nav{font-size:13px;margin-top:14px;color:#ad4127}
 @media(max-width:575px){#spread{margin:100px auto}#note{padding:12px}#note p{font-size:13px;padding:4px 0;margin:3px 0}#note p small{display:inline-block;width:78px;margin:0}#note nav{margin-top:7px}}
+#land button,#land.mapped button{background:#203e33;transition:none;z-index:2}
+#land button:before{content:"";position:absolute;inset:-5px;border-radius:100%}
+#land.mapped button:is(:hover,:focus,[aria-pressed=true]){background:#c74221;box-shadow:0 0 0 2px #faf7ee,0 0 0 3px #c74221;z-index:3}
+#land svg{transition:none}
+#atlas{min-height:100dvh}
+footer{position:relative;z-index:3}
+footer button{background:#faf7ee}
+
 </style>
   <header>
     <strong
@@ -476,7 +484,7 @@ figcaption{height:12px}
       </aside>
     </div>
     <nav>
-      <button id="replay">↻ Replay dots</button
+      <button id="replay">↑ Back to dots</button
       ><button onclick="scrollTo({ top: 0, behavior: motion() })">
         Back to exhibits ↑
       </button>
@@ -508,7 +516,7 @@ figcaption{height:12px}
       [
         "Proximity",
         "On the <br>move",
-        "Thirty dots for roughly thirty U.S. national parks I’ve visited. Change the spacing and watch the same dots become rows or columns.",
+        "Thirty dots for roughly thirty U.S. national parks I’ve visited. Drag to regroup them, then scroll down to see where they land.",
         "Map the dots",
         "Drag sideways to regroup the dots",
         "Field notes",
@@ -594,7 +602,7 @@ figcaption{height:12px}
           timing,
         );
       }
-      room = (i + 3) % 3;
+      follow();room = (i + 3) % 3;
 cancelAnimationFrame(spin)
 opening=0;active=-1;project.hidden=true
 targets.forEach(b=>{b.hidden=room!==1;b.setAttribute("aria-pressed","false")})
@@ -774,10 +782,7 @@ function draw() {
           ctx.restore();
         }
       } else {
-        let a = Math.cos(t);
-        for (let x = -2.5; x <= 2.5; x++)
-          for (let y = -2; y <= 2; y++)
-            dot(x * (91 + 29 * a), y * (105 - 35 * a), 26, green);
+        positionPins()
       }
     }
     canvas.onpointerdown = (e) => {
@@ -829,7 +834,7 @@ function draw() {
         draw();
       }
     };
-    selectRoom(0);
+
     const parks = [
       [
         "Yosemite",
@@ -1103,19 +1108,10 @@ function draw() {
       ],
     ];
 
-    let current = 0,
-      timer;
+    let current=0;
     const motion = () => (reduced.matches ? "instant" : "smooth");
     function visit() {
       atlas.scrollIntoView({ behavior: motion() });
-    }
-    function reveal() {
-      clearTimeout(timer);
-      land.classList.remove("mapped");
-      timer = setTimeout(
-        () => land.classList.add("mapped"),
-        reduced.matches ? 0 : 650,
-      );
     }
     function choose(i) {
       current = (i + parks.length) % parks.length;
@@ -1140,16 +1136,6 @@ function draw() {
       const pin = document.createElement("button");
       pin.title = name;
       pin.setAttribute("aria-label", name);
-      pin.style.cssText =
-        "--x:" +
-        x / 10 +
-        "%;--y:" +
-        y / 6.4 +
-        "%;--a:" +
-        (25 + (i % 6) * 10) +
-        "%;--b:" +
-        (18 + Math.floor(i / 6) * 16) +
-        "%";
       pin.onclick = () => {
         choose(i);
         land.classList.add("mapped");
@@ -1171,17 +1157,59 @@ function draw() {
     }
     addEventListener('resize',positionNote)
     
-    replay.onclick = () => {
-      clearTimeout(timer);
-      land.classList.remove("mapped");
-      timer = setTimeout(reveal, 1200);
-    };
-    new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !land.classList.contains("mapped"))
-          reveal();
-      },
-      { threshold: 0.38 },
-    ).observe(land);
+    // The grid and the map share a single set of buttons.
+    function positionPins(){
+      const source=canvas.getBoundingClientRect(), dest=land.getBoundingClientRect()
+      const end=Math.max(1,Math.min(document.documentElement.scrollHeight-innerHeight,atlas.offsetTop))
+      const begin=Math.min(end*.55,Math.max(0,source.top+scrollY+source.height-innerHeight))
+      let p=Math.min(1,Math.max(0,(scrollY-begin)/Math.max(1,end-begin)))
+      if(reduced.matches)p=p>.5?1:0
+      const u=p*p*(3-2*p),a=Math.cos(room===2?t:turns[2])
+      const traveling=room===2
+      const ready=p>.965
+      const fadeOut=traveling?Math.max(0,1-p*4):1
+      document.querySelector("footer").style.opacity=fadeOut
+      document.querySelector("footer").inert=fadeOut===0
+      figure.style.opacity=fadeOut
+      for(const el of atlas.querySelectorAll(":scope > :is(small,h2,p)"))
+        el.style.opacity=traveling?Math.max(0,4*p-3):1
+      land.classList.toggle('mapped',ready)
+      if(!ready&&!note.hidden)dismiss.click()
+      land.querySelector('svg').style.opacity=Math.max(0,2*u-1)
+      const size=source.width/700
+      const fade=traveling?1:Math.min(1,u*2)
+      pins.forEach((pin,i)=>{
+        let x=source.left+source.width/2+(i%6-2.5)*(91+29*a)*size
+        let y=source.top+source.height/2+(Math.floor(i/6)-2)*(105-35*a)*size
+        if(!traveling){
+          x=dest.left+dest.width*(.25+i%6*.1)
+          y=dest.top+dest.height*(.18+Math.floor(i/6)*.16)
+        }
+        const targetX=dest.width*parks[i][2]/1000,targetY=dest.height*parks[i][3]/640
+        Object.assign(pin.style,{
+          left:((x-dest.left)*(1-u)+targetX*u)+'px',
+          top:((y-dest.top)*(1-u)+targetY*u)+'px',
+          width:((1-u)*52*size+u*Math.max(9,dest.width*.016))+'px',
+          opacity:fade,pointerEvents:ready?'auto':'none'
+        })
+        pin.tabIndex=ready?0:-1
+      })
+    }
+    let nextFrame
+    function follow(){
+      if(!nextFrame)nextFrame=requestAnimationFrame(()=>{
+        nextFrame=0;positionPins()
+        if(stage.getAnimations().length)follow()
+      })
+    }
+    addEventListener('scroll',follow,{passive:true})
+    addEventListener('resize',follow)
+    replay.onclick=()=>{
+      dismiss.click()
+      if(room!==2)selectRoom(2)
+      scrollTo({top:0,behavior:motion()})
+    }
+    selectRoom(0)
+    positionPins()
   </script>
 </html>
