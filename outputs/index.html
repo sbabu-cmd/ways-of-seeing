@@ -1,0 +1,51 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ways of Seeing — Sanmita Babu</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#faf7ee;color:#233a30;font:16px Arial,sans-serif;width:89%;max-width:1520px}header,footer,nav,main,button,header strong{display:flex;align-items:center}header,footer,main{justify-content:space-between}header{height:96px;border-bottom:1px solid #233a3045}strong{letter-spacing:-.8px;font-size:21px;gap:12px}nav{gap:2.6vw}button,a{background:none;color:inherit;font:inherit;border:none;cursor:pointer;text-decoration:none;padding:0}button:hover,a:hover,[aria-current=true]{color:#ba4126}svg{width:45px}main{min-height:calc(100svh - 200px);padding:4vh 0}article{width:46%}small,figcaption{font:12px monospace;letter-spacing:1.6px;text-transform:uppercase}small,i{color:#b84227}h1{font:normal clamp(78px,8.9vw,155px)/.9 'Times New Roman',serif;letter-spacing:-.065em;margin:.26em 0}p{font-size:clamp(17px,1.35vw,22px);line-height:1.55;max-width:37ch;text-wrap:pretty}article button{margin-top:32px;gap:24px;border-bottom:1px solid;padding-bottom:7px}figure{margin:0;width:min(51%,68vh);text-align:center}canvas{display:block;width:100%;touch-action:none;cursor:grab}figcaption{margin-top:15px;font-size:10px}footer{border-top:1px solid #233a3045;min-height:100px}footer nav button{gap:9px}b{font:11px monospace}#arrows button{border:1px solid;border-radius:100%;width:44px;height:44px;justify-content:center;font-size:22px}#arrows{gap:10px}dialog{background:#faf7ee;color:inherit;border:0;width:min(530px,92%);padding:36px}dialog::backdrop{background:#152a22a6}dialog button{float:right;font-size:26px}h2{font:italic 46px Georgia;margin:15px 0}dialog p{font-size:16px}dialog a{text-decoration:underline}
+@media(max-width:800px){header{height:72px;font-size:14px}strong{font-size:17px;gap:5px}svg{width:29px}main{flex-direction:column;padding:30px 0;gap:25px}article{width:100%}figure{width:min(90%,420px)}h1{font-size:clamp(50px,11vw,78px)}h1 br{display:none}p{font-size:16px;margin:10px 0}article button{margin-top:16px}footer{flex-wrap:wrap;gap:18px;padding:20px 0}footer nav{width:100%;justify-content:space-between;font-size:14px}#arrows{width:auto}footer small{order:1}footer b{display:none}}
+</style>
+<header><strong><svg viewBox="0 0 52 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16Q26 -12 50 16Q26 44 2 16Z"/><circle cx="26" cy="16" r="10"/><circle cx="26" cy="16" r="5" fill="#bd472a" stroke="none"/></svg>Sanmita Babu</strong><nav><button onclick="show(0)">About</button><button onclick="show(1)">Work</button><a href="https://github.com/sbabu-cmd">GitHub ↗</a></nav></header>
+<main><article><small id=label></small><h1 id=titleText></h1><p id=desc></p><button id=more></button></article><figure><canvas width=1400 height=1400 tabindex=0 aria-label="Interactive artwork. Press space to change the pattern."></canvas><figcaption id=hint></figcaption></figure></main>
+<footer><small>Exhibits / 03</small><nav id=tabs></nav><nav id=arrows><button aria-label=Previous onclick="selectRoom(room-1)">←</button><button aria-label=Next onclick="selectRoom(room+1)">→</button></nav></footer>
+<dialog><button aria-label=Close onclick="this.parentNode.close()">×</button><section></section></dialog>
+<script>
+const rooms=[
+['Kaleidoscope','Ways of <br><i>Seeing</i>','I’m Sanmita, a cognitive science student at UC San Diego. Welcome to my little museum of perception.','Meet me','Drag to turn the kaleidoscope','About me','I study cognitive science and minor in computer science at UC San Diego. I like figuring out where people lose time, then building tools to give some of it back.','Away from my laptop, I’m usually listening to music, trying a new recipe or planning a hike.'],
+['Closure','In the <br><i>gaps</i>','Can you see the triangle? Your mind fills in edges I never drew. Turn the three circles and watch it disappear.','Selected work','Drag sideways to break the illusion','Selected work','<b>01 / CORNELL LAB OF ORNITHOLOGY · LEVELSHIFT</b><br>I organized a knowledge hub across 14 centers. Searches that took over 15 minutes now take under two.','<b>02 / UC SAN DIEGO</b><br>I automated peer review grading, bringing a one-hour batch down to 15 minutes.','<b>03 / GAMING MARKET INTELLIGENCE</b><br>I used Python, SQL and Tableau to explore how game genre preferences vary across markets.'],
+['Proximity','On the <br><i>move</i>','Thirty dots for roughly thirty U.S. national parks I’ve visited. Change the spacing and watch the same dots become rows or columns.','Field notes','Drag sideways to regroup the dots','Field notes','I like to explore a place on foot. I’ve visited around 30 national parks across the U.S., and I could map my California hikes from memory.','I’d draw a second map for food. I love finding places to eat when I travel and exploring different cuisines in my own kitchen. Then there’s the soundtrack. Music comes with me everywhere.']];
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),dialog=document.querySelector('dialog');
+let room=0,t=0,start;
+function show(i){let [, , , , ,heading,...notes]=rooms[i];dialog.querySelector('section').innerHTML='<h2>'+heading+'</h2>'+notes.map(x=>'<p>'+x+'</p>').join('')+'<a href="https://github.com/sbabu-cmd">GitHub ↗</a>';dialog.showModal()}
+rooms.forEach(([name],i)=>{let btn=document.createElement('button');btn.innerHTML='<b>0'+(i+1)+'</b>'+name;btn.onclick=()=>selectRoom(i);tabs.append(btn)})
+function selectRoom(i){room=(i+3)%3;t=0;let [name,title,text,action,instruction]=rooms[room];label.textContent='Fig. 0'+(room+1)+'  /  '+name;titleText.innerHTML=title;desc.textContent=text;hint.textContent=instruction+'  ↔';more.innerHTML=action+' <span>↗</span>';more.onclick=()=>show(room);Array.from(tabs.children).forEach((el,j)=>el.setAttribute('aria-current',j===room));draw()}
+const tau=Math.PI*2,green='#203e33',red='#ce482b',pink='#edaa98',sage='#97a587',gold='#e9a437';
+function dot(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill()}
+function petal(d,w,h,color,angle=0){ctx.save();ctx.rotate(angle);ctx.translate(0,-d);ctx.fillStyle=color;ctx.fill(new Path2D('M0 0 Q'+w+' '+(-h*.45)+' 0 '+(-h)+' Q'+(-w)+' '+(-h*.45)+' 0 0'));ctx.restore()}
+function draw(){
+ctx.setTransform(2,0,0,2,700,700);ctx.clearRect(-350,-350,700,700);
+if(room===0){
+let s=Math.sin(t);ctx.rotate(t*.24);
+for(let i=0;i<12;i++){
+ctx.rotate(tau/12);
+petal(112,148,225,green);
+petal(180,75,140,sage);
+petal(164,25,135,'#faf7ee');
+dot(0,-311,5,gold);
+for(let side of [-1,1])petal(126,70,158+23*s,pink,side*(.225+s*.06));
+petal(75,117,198+22*s,red,tau/24);
+petal(120,58,128+22*s,gold,tau/24);
+petal(72,37,143,green,tau/24);
+}
+ctx.rotate(-t*.65);
+for(let i=0;i<12;i++){ctx.rotate(tau/12);petal(15,105,182-21*s,'#faf7ee');petal(28,86,159-21*s,green);petal(46,45,116-21*s,sage);dot(0,-125+18*s,7,'#faf7ee')}
+ctx.rotate(t);for(let i=0;i<12;i++){ctx.rotate(tau/12);petal(0,72,108,red);petal(10,32,81,pink)}
+dot(0,0,43,green);dot(0,0,28,gold);dot(0,0,13,red)
+}else if(room===1){
+for(let i=0;i<3;i++){ctx.rotate(tau/3);ctx.save();ctx.translate(0,-228);ctx.rotate(t);ctx.fillStyle=[green,red,green][i];ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,110,tau/3,tau*7/6);ctx.fill();ctx.restore()}
+}else{let a=Math.cos(t);for(let x=-2.5;x<=2.5;x++)for(let y=-2;y<=2;y++)dot(x*(91+29*a),y*(105-35*a),26,green)}
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);start=[e.clientX,t]};
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){t=start[1]+(e.clientX-start[0])*6/canvas.clientWidth;draw()}};
+canvas.onpointerup=e=>{if(Math.abs(e.clientX-start[0])<3){t+=room===2?Math.PI:1;draw()}};
+document.onkeydown=e=>{if(dialog.open)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft')selectRoom(room+(e.key==='ArrowRight'?1:-1));if(e.target===canvas&&e.key===' '){e.preventDefault();t+=room===2?Math.PI:1;draw()}};
+selectRoom(0)
+</script></html>
