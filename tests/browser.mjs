@@ -76,8 +76,27 @@ try {
       await page.locator("#note").ariaSnapshot(),
       /combobox "Choose a park"/,
     );
-    await page.selectOption("#park", { label: "Rocky Mountain" });
-    assert.match(await page.locator("#entries").innerText(), /Emerald Lake/);
+    const photos = await page.evaluate(async () => {
+      const urls = [];
+      for (const option of park.options) {
+        park.selectedIndex = option.index;
+        park.dispatchEvent(new Event("change"));
+        const image = new Image();
+        image.src = getComputedStyle(note, "::before").backgroundImage.slice(
+          5,
+          -2,
+        );
+        await image.decode();
+        urls.push(image.src);
+      }
+      return urls;
+    });
+    assert.equal(new Set(photos).size, 19);
+    await page.selectOption("#park", { label: "Yosemite" });
+    assert.match(
+      await page.locator("#entries").innerText(),
+      /Curry Village Pizza Deck/,
+    );
     await audit();
     await key("Escape");
     assert.equal(await focus(), "browse");

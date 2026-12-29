@@ -47,7 +47,7 @@ for (let clientX of [80, 130])
     new PointerEvent("pointermove", { pointerType: "mouse", clientX }),
   );
 check(t !== oldTurn);
-check(pins.length === 30);
+check(pins.length === 19);
 selectRoom(1);
 targets.forEach((b, i) => {
   b.click();
@@ -67,8 +67,8 @@ check(
     first === pins[0] &&
     first.getBoundingClientRect().width < initial,
 );
-choose(17);
-check(!note.hidden && park.value === "Rocky Mountain");
+choose(6);
+check(!note.hidden && park.value === "Yosemite");
 dismiss.click();
 check(note.hidden);
 scrollTo(0, 0);
@@ -83,8 +83,8 @@ check(
     entries.textContent.includes("Hidden Valley"),
 );
 choose(-1);
-check(park.selectedIndex === 29);
-for (let i = 0; i < 30; i++) {
+check(park.selectedIndex === 18);
+for (let i = 0; i < 19; i++) {
   choose(i);
   check(entries.children.length === 3 && parks[i][2] > 0 && parks[i][2] < 1000);
 }
