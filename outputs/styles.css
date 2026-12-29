@@ -742,3 +742,34 @@ article.previewing .peek {
     width: 68%;
   }
 }
+#note {
+  isolation: isolate;
+}
+#note::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--landscape) center/cover no-repeat;
+  filter: grayscale(1) contrast(1.2);
+  opacity: 0.135;
+  pointer-events: none;
+}
+#note select {
+  background: transparent;
+}
+@media (max-width: 800px) {
+  #spread {
+    padding-bottom: 270px;
+  }
+  #note {
+    max-height: 264px;
+    overflow: auto;
+  }
+}
+@media (prefers-contrast: more) {
+  #note::before {
+    display: none;
+  }
+}
