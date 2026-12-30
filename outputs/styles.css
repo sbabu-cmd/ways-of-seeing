@@ -871,3 +871,10 @@ figure{width:min(80%,375px)}#tabs button{font-size:16px}
 .kit button.outline{background:white;color:#171717;border:1px solid}
 .kit button:disabled{opacity:.5}
 @media(max-width:800px){.spread{grid-template-columns:1fr;gap:24px}.case summary{grid-template-columns:1fr auto;font-size:20px}.case summary span+span{grid-row:2}}
+.measure hr{margin:8px 0 22px;height:15px;border:none;background:#97a587}
+.measure hr:last-child{width:13.33%;background:#b84227}
+.prototype{background:#e7e9dc;padding:clamp(18px,3vw,38px);border-radius:18px}
+#tree summary{font-size:17px;font-weight:bold;padding:13px 0;border-top:1px solid #203e3340}
+#tree summary:after{grid-column:-1}
+#tree button{display:block;text-align:left;padding:10px 16px;font-size:16px;border:0;text-decoration:underline}
+#result{margin:12px 0 0}

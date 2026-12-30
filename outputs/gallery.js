@@ -846,3 +846,22 @@ sampleState.onchange=()=>{
  variant.classList.toggle("outline",sampleState.value==='Outline')
 }
 variant.onclick=()=>sampleState.focus()
+const folders={
+ "Fieldwork":["Field safety checklist","Equipment request"],
+ "Communications":["Newsletter template","Photo guidelines"],
+ "Onboarding":["First week guide","Account setup"],
+ "Research":["Data dictionary","Study plan"]
+}
+for(const [category,files] of Object.entries(folders)){
+ const folder=document.createElement("details")
+ const heading=document.createElement("summary")
+ heading.textContent=category
+ folder.append(heading)
+ for(const file of files){
+ const item=document.createElement("button")
+ item.textContent=file
+ item.onclick=()=>result.textContent=file==="Field safety checklist"?"Found it! Fieldwork → Field safety checklist":"You opened "+file+". Try Fieldwork for the checklist."
+ folder.append(item)
+ }
+ tree.append(folder)
+}
