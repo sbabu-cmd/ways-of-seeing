@@ -799,3 +799,15 @@ article.previewing .peek {
 .dataPreview{pointer-events:auto;display:block;text-decoration:underline}
 .dataPreview img{width:100%;display:block;margin:5px 0}
 @media(max-width:800px){#project div{width:68%;padding:8px}.metric{padding:3px 0}}
+figure{transform-origin:50% calc(50% - 13.5px)}
+footer{display:grid;grid-template-columns:1fr auto 1fr}
+#tabs{grid-column:2;justify-self:center}
+#arrows{grid-column:3;justify-self:end}
+body[data-exhibit="0"] footer:before,body[data-exhibit="1"] footer:before{content:"";height:1px;width:80%;background:#203e3333}
+#tabs button:nth-child(2):before{content:"◓";font-size:18px}
+#tabs button:nth-child(3):after{content:"⠿";font-size:20px}
+#tabs button[aria-current=true]:before{display:none}
+#tabs button[aria-current=true]{font-weight:600}
+#tabs button:first-child{position:relative}
+#tabs button:first-child:after{content:"";position:absolute;width:1px;height:24px;background:#203e3366;bottom:100%;left:50%}
+@media(max-width:800px){footer{display:flex}#tabs{flex:1 0 100%}footer:before{display:none}#arrows{margin:auto}#tabs button:first-child:after{height:9px}#tabs button{gap:3px}}

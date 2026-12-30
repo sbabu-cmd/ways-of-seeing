@@ -138,6 +138,8 @@ function selectRoom(i) {
   }
   follow();
   room = (i + 3) % 3;
+  document.body.dataset.exhibit=room;
+  figure.style.transform=canvas.style.transform=hint.style.opacity=""
   homePanel.hidden=room!==0
   workPanel.hidden=room!==1
   atlas.hidden=room!==2
@@ -698,6 +700,20 @@ addEventListener("resize", positionNote);
 
 // The grid and the map share a single set of buttons.
 function positionPins() {
+  const footer=document.querySelector("footer")
+  if(room===0&&!reduced.matches){
+    const start=figure.offsetTop+figure.offsetWidth/2
+    const progress=Math.min(1,scrollY/Math.max(180,start*.82))
+    const eased=progress*progress*(3-2*progress)
+    const dx=innerWidth/2-figure.offsetLeft-figure.offsetWidth/2
+    const dy=footer.offsetTop-start-72
+    const scale=1+eased*(110/figure.offsetWidth-1)
+    figure.style.transform='translate('+dx*eased+'px,'+dy*eased+'px) scale('+scale+')'
+    canvas.style.transform='rotate('+eased*65+'deg)'
+    hint.style.opacity=Math.max(0,1-progress*5)
+  }else{
+    figure.style.transform=canvas.style.transform=hint.style.opacity=""
+  }
   if(room!==2)return;
   const source = canvas.getBoundingClientRect(),
     dest = land.getBoundingClientRect();
