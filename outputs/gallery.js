@@ -229,7 +229,7 @@ const targets = [
   b.style.cssText = "left:" + x + "%;top:" + y + "%";
   b.setAttribute(
     "aria-label",
-    ["LevelShift", "UC San Diego", "Gaming markets"][i],
+    ["Cornell Lab", "Lumnus", "Gaming markets"][i],
   );
   b.onclick = () => openWork(active === i ? -1 : i);
   figure.append(b);
@@ -237,9 +237,10 @@ const targets = [
 });
 function projectEvidence(i) {
   if(i===2)return '<a class="dataPreview" href="https://public.tableau.com/app/profile/sanmita.babu/viz/GamingIntelligence/01Overview_1" target="_blank" rel="noopener"><img src="markets.webp" alt="Regional game sales by genre in Tableau">Open Tableau ↗</a>'
-  const metrics=i===0?[["14","Cornell Lab centers"],["2,188","marketing assets"],["251","Jira tickets"]]:[["60 → 15","minutes per batch"],["75%","less grading time"],["200+","students per quarter"]]
-  return metrics.map(([value,label],index)=>'<span class="metric" style="--delay:'+index*85+'ms"><b>'+value+'</b>'+label+'</span>').join('')
+  const metrics=i===0?[["14","centers"],["90+","users"],["< 2 min","search time"]]:[["375 px","mobile comparison"],["100svh","hero height"],["3","button states"]]
+  return metrics.map(([value,label],index)=>'<span class="metric" style="--delay:'+index*85+'ms"><b>'+value+'</b>'+label+'</span>').join('')+'<button class="dataPreview" id="readStudy">Open study ↗</button>'
 }
+project.addEventListener("click",e=>{if(e.target.id==="readStudy")openIndex(active===0?"cornell":"lumnus")})
 function openWork(i) {
   active = i;
   targets.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
@@ -407,6 +408,11 @@ canvas.onpointermove = (e) => {
 };
 canvas.onpointerup = (e) => {
   if (Math.abs(e.clientX - start[0]) < 3) {
+    if(!room&&e.pointerType==="mouse"&&ringIndex(e)!==null){
+      const index=ringIndex(e)
+      if(index===2){goRoom(1);openWork(2)}else openIndex(["cornell","lumnus"][index])
+      return
+    }
     t += room === 2 ? Math.PI : 1;
     draw();
   }
@@ -826,7 +832,7 @@ document.getElementById("returnToGallery").onclick = function () {
 };
 
 topLink.onclick=backToGallery
-document.querySelectorAll(".index>button").forEach((b,i)=>b.onclick=()=>{goRoom(1);openWork(2-i)})
+document.querySelectorAll(".index>button").forEach((b,i)=>b.onclick=()=>{goRoom(1);if(!i)openWork(2);else goTo(workHeading)})
 
 // Keep the pupil inside the iris, including at the corners of the screen.
 const eye = pupil.ownerSVGElement;
@@ -901,3 +907,16 @@ for(const [skill,ids] of Object.entries(evidence)){
  constellation.append(button)
 }
 constellation.firstChild.click()
+
+function ringIndex(e){
+ const rect=canvas.getBoundingClientRect()
+ const radius=Math.hypot(e.clientX-rect.left-rect.width/2,e.clientY-rect.top-rect.height/2)/(rect.width/2)
+ return radius>.97?null:radius<.33?0:radius<.67?1:2
+}
+canvas.addEventListener("pointermove",e=>{
+ if(room||e.pointerType!=="mouse"||reduced.matches)return
+ const ring=ringIndex(e)
+ hint.textContent=ring===null?rooms[0][4]:["Research · Cornell Lab ↗","Design · Lumnus ↗","Data · Gaming markets ↗"][ring]
+ figure.style.setProperty("--ring",ring===null?"0%":[32,65,95][ring]+"%")
+})
+canvas.addEventListener("pointerleave",()=>{figure.style.setProperty("--ring","0%");if(!room&&!reduced.matches)hint.textContent=rooms[0][4]})
