@@ -827,3 +827,16 @@ document.getElementById("returnToGallery").onclick = function () {
 
 topLink.onclick=backToGallery
 document.querySelectorAll(".index button").forEach((b,i)=>b.onclick=()=>{goRoom(1);openWork(2-i)})
+
+// Keep the pupil inside the iris, including at the corners of the screen.
+const eye = pupil.ownerSVGElement;
+function resetEye(){pupil.removeAttribute("transform")}
+document.addEventListener("pointermove",event=>{
+ if(event.pointerType!=="mouse"||reduced.matches)return resetEye()
+ const box=eye.getBoundingClientRect()
+ const dx=event.clientX-box.left-box.width/2,dy=event.clientY-box.top-box.height/2
+ const scale=4/Math.max(60,Math.hypot(dx,dy))
+ pupil.setAttribute("transform","translate("+dx*scale+" "+dy*scale+")")
+})
+document.documentElement.addEventListener("pointerleave",resetEye)
+reduced.addEventListener("change",resetEye)
