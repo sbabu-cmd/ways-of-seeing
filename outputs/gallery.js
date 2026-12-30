@@ -826,7 +826,7 @@ document.getElementById("returnToGallery").onclick = function () {
 };
 
 topLink.onclick=backToGallery
-document.querySelectorAll(".index button").forEach((b,i)=>b.onclick=()=>{goRoom(1);openWork(2-i)})
+document.querySelectorAll(".index>button").forEach((b,i)=>b.onclick=()=>{goRoom(1);openWork(2-i)})
 
 // Keep the pupil inside the iris, including at the corners of the screen.
 const eye = pupil.ownerSVGElement;
@@ -840,3 +840,9 @@ document.addEventListener("pointermove",event=>{
 })
 document.documentElement.addEventListener("pointerleave",resetEye)
 reduced.addEventListener("change",resetEye)
+wipe.oninput=()=>lumnus.style.setProperty('--cut',100-wipe.value+'%')
+sampleState.onchange=()=>{
+ variant.disabled=sampleState.value==='Disabled'
+ variant.classList.toggle("outline",sampleState.value==='Outline')
+}
+variant.onclick=()=>sampleState.focus()

@@ -67,6 +67,27 @@
   <section id="homePanel" class="panel" aria-label="Experience and profiles">
     <h2 id="indexHeading">Selected work</h2>
     <div class="index">
+<details id="lumnus" class="case">
+<summary><span>Lumnus Consulting</span><span>Responsive design · Next.js</span></summary>
+<div class="spread">
+<div>
+<h3>Fitting the first screen</h3>
+<p>On a phone, the logo, menu, two-line title and call to action all compete for the same photograph. I adjusted the navigation spacing and moved the headline up so the page still reads as a single composition.</p>
+<p>Drag the comparison to inspect two versions at the same 375 px viewport.</p>
+<h3>What changed in code</h3>
+<p>The hero fills the small viewport with <code>100svh</code>. The title scales between 2.35 and 5 rem with CSS <code>clamp()</code>. Below the wide breakpoint, a menu button replaces the full navigation.</p>
+<p>The menu and scroll controls have accessible names. The image overlay darkens the photograph behind the white text. A keyboard focus check and testing contrast across photo crops are still important.</p>
+<a href="https://github.com/sbabu-cmd/Lumnus-website/commit/3fab7f3b54c475f4a7bd0d1bf9553a2e32f430b5" target="_blank" rel="noopener">Compare the source revisions ↗</a>
+</div>
+<div class="compare">
+ <div class="screen"><img loading="lazy" src="lumnus-before.webp" alt="Earlier mobile layout with the headline centered lower on the photograph"><img loading="lazy" src="lumnus-after.webp" alt="Updated layout with smaller navigation margins and a higher heading"></div>
+ <label for="wipe">Before <span>After</span></label><input type="range" id="wipe" value="50" aria-label="Percentage of updated mobile design">
+</div></div>
+<h3>Building blocks</h3>
+<p>The theme sets background and foreground colors globally. Buttons share variant and size rules. Try these recreated states or inspect the React implementation.</p>
+<div class="kit"><code>■ #171717</code><code>□ #ffffff</code><button id="variant">Learn more</button><select aria-label="Button variant" id="sampleState"><option>Default</option><option>Outline</option><option>Disabled</option></select>
+<a href="https://github.com/sbabu-cmd/Lumnus-website/blob/3fab7f3/app/components/ui/button.tsx" target="_blank" rel="noopener">Button source ↗</a></div>
+</details>
       <button data-room="1"><span>Gaming market intelligence</span><span>Python, SQL &amp; Tableau</span>↗</button>
       <button data-room="1"><span>Peer review automation</span><span>Google Apps Script</span>↗</button>
     </div>
