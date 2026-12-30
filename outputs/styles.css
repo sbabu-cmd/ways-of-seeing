@@ -788,3 +788,7 @@ article.previewing .peek {
 .jump{padding:18px 0}
 @media(max-width:760px){.profiles,.rows section{grid-template-columns:1fr;gap:14px}header{height:auto;flex-wrap:wrap;padding:12px 0}header nav{width:100%;justify-content:space-between}header nav button,header a{font-size:13px}}
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:0 36px;margin-bottom:24px}
+.skills details{line-height:1.6;border-top:1px solid #203e3344;padding:18px 0}
+.skills summary{font-size:19px;letter-spacing:-.04em;font-weight:600;cursor:pointer;margin-bottom:8px}
+.skills summary::marker{color:#ac4326}
