@@ -28,6 +28,22 @@ try {
       "(()=>{" + readFileSync("tests/gallery.js", "utf8") + "})()",
     );
     await page.reload();
+    await page.mouse.move(100,150)
+    assert.ok(await page.locator("#pupil").getAttribute("transform"))
+    await page.locator("#lumnus>summary").click()
+    await page.locator("#wipe").press("ArrowRight")
+    assert.equal(await page.locator("#wipe").inputValue(),"51")
+    await page.selectOption("#sampleState",{label:"Disabled"})
+    assert.ok(await page.locator("#variant").isDisabled())
+    await page.locator("#cornell>summary").click()
+    await page.locator("#tree summary").first().click()
+    await page.getByText("Field safety checklist",{exact:true}).click()
+    assert.match(await page.locator("#result").textContent(),/Found it/)
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+    await page.getByRole("button",{name:"Research",exact:true}).click()
+    assert.equal(await page.locator("#lumnus").isVisible(),false)
+    await page.evaluate(()=>{filterProjects("All");scrollTo(0,0)})
+    await page.reload();
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.addScriptTag({ content: axe.source });
     const key = (k) => page.keyboard.press(k);
