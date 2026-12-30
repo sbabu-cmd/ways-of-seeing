@@ -14,10 +14,6 @@ const rooms = [
     "Can you see the triangle? Your mind fills in edges that were never there. Press any circle to break the illusion and uncover a project.",
     "Selected work",
     "Pick a circle · press again to reset",
-    "Selected work",
-    "<b>01 / CORNELL LAB OF ORNITHOLOGY · LEVELSHIFT</b><br>I organized a knowledge hub across 14 centers. Searches that took over 15 minutes now take under two.",
-    "<b>02 / UC SAN DIEGO</b><br>I automated peer review grading, bringing a one-hour batch down to 15 minutes.",
-    "<b>03 / GAMING MARKET INTELLIGENCE</b><br>I used Python, SQL and Tableau to explore how game genre preferences vary across markets.",
   ],
   [
     "Proximity",
@@ -231,12 +227,17 @@ const targets = [
   b.style.cssText = "left:" + x + "%;top:" + y + "%";
   b.setAttribute(
     "aria-label",
-    ["Cornell Lab", "UC San Diego", "Gaming markets"][i],
+    ["LevelShift", "UC San Diego", "Gaming markets"][i],
   );
   b.onclick = () => openWork(active === i ? -1 : i);
   figure.append(b);
   return b;
 });
+function projectEvidence(i) {
+  if(i===2)return '<a class="dataPreview" href="https://public.tableau.com/app/profile/sanmita.babu/viz/GamingIntelligence/01Overview_1" target="_blank" rel="noopener"><img src="markets.webp" alt="Regional game sales by genre in Tableau">Open Tableau ↗</a>'
+  const metrics=i===0?[["14","Cornell Lab centers"],["2,188","marketing assets"],["251","Jira tickets"]]:[["60 → 15","minutes per batch"],["75%","less grading time"],["200+","students per quarter"]]
+  return metrics.map(([value,label],index)=>'<span class="metric" style="--delay:'+index*85+'ms"><b>'+value+'</b>'+label+'</span>').join('')
+}
 function openWork(i) {
   active = i;
   targets.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
@@ -259,7 +260,7 @@ function openWork(i) {
       '" r="1.25" fill="#b84227"/></svg><div><strong>' +
       targets[i].ariaLabel +
       "</strong>" +
-      rooms[1][6 + i].split("<br>")[1] +
+      projectEvidence(i) +
       "</div>";
   }
   cancelAnimationFrame(spin);

@@ -792,3 +792,10 @@ article.previewing .peek {
 .skills details{line-height:1.6;border-top:1px solid #203e3344;padding:18px 0}
 .skills summary{font-size:19px;letter-spacing:-.04em;font-weight:600;cursor:pointer;margin-bottom:8px}
 .skills summary::marker{color:#ac4326}
+#project div{width:52%;border-radius:12px;text-align:left}
+.metric{display:flex;align-items:center;border-top:1px solid #203e3340;padding:6px 0;gap:8px;font-size:clamp(12px,1vw,16px);animation:extend .4s var(--delay) backwards}
+.metric b{font:600 clamp(15px,1.5vw,24px) Arial;letter-spacing:-.05em;white-space:nowrap}
+@keyframes extend{from{opacity:0;transform:translateX(-16px)}}
+.dataPreview{pointer-events:auto;display:block;text-decoration:underline}
+.dataPreview img{width:100%;display:block;margin:5px 0}
+@media(max-width:800px){#project div{width:68%;padding:8px}.metric{padding:3px 0}}
