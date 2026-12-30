@@ -865,3 +865,39 @@ for(const [category,files] of Object.entries(folders)){
  }
  tree.append(folder)
 }
+const archive=[...document.querySelector('.index').children]
+const categories=['Product Research','Product Engineering','Data Research','Engineering','Data Product','Research Data','Engineering Product']
+function filterProjects(category){
+ archive.forEach((entry,i)=>entry.hidden=category!=='All'&&!categories[i].includes(category))
+ Array.from(filters.children).forEach(btn=>btn.setAttribute('aria-pressed',btn.textContent===category))
+}
+for(const category of ['All','Engineering','Product','Data','Research']){
+ const button=document.createElement('button')
+ button.textContent=category
+ button.onclick=()=>filterProjects(category)
+ filters.append(button)
+}
+filterProjects('All')
+function openIndex(id){
+ if(room!==0)selectRoom(0)
+ filterProjects('All')
+ if(!id)return goTo(indexHeading)
+ const detail=document.getElementById(id)
+ detail.open=true
+ goTo(detail.querySelector('summary'))
+}
+seeIndex.onclick=allWork.onclick=()=>openIndex()
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>openIndex(b.dataset.case))
+const evidence={
+ Python:[2,5],SQL:[2,4],Tableau:[2],JavaScript:[3,6],TypeScript:[1,4],React:[1,4],"REST APIs":[0],"GitHub Actions":[4,6],"Machine learning":[5]
+}
+for(const [skill,ids] of Object.entries(evidence)){
+ const button=document.createElement('button')
+ button.textContent=skill
+ button.onclick=()=>{
+ Array.from(constellation.children).forEach(b=>b.setAttribute('aria-pressed',b===button))
+ examples.textContent=ids.map(i=>archive[i].querySelector('span').textContent).join('  ·  ')
+ }
+ constellation.append(button)
+}
+constellation.firstChild.click()

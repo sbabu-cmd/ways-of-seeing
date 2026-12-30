@@ -44,7 +44,7 @@
       <h1 tabindex="-1" aria-live="polite" id="titleText"></h1>
       <p id="desc"></p>
       <button id="more"></button>
-    <div class="quick"><button data-room="1">Selected work ↗</button><a href="https://www.linkedin.com/in/sanmita-babu-2a05b8297/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+    <div class="quick"><button id="seeIndex">Selected work ↓</button><a href="https://www.linkedin.com/in/sanmita-babu-2a05b8297/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </article>
     <figure>
       <canvas role="button"
@@ -65,8 +65,9 @@
     </nav>
   </footer>
   <section id="homePanel" class="panel" aria-label="Experience and profiles">
-    <h2 id="indexHeading">Selected work</h2>
-    <div class="index">
+    <h2 tabindex="-1" id="indexHeading">Selected work</h2>
+    <nav id="filters" aria-label="Filter selected work"></nav>
+<div class="index">
 <details id="cornell" class="case">
 <summary><span>Cornell Lab of Ornithology</span><span>User research · SharePoint</span></summary>
 <div class="spread">
@@ -109,6 +110,9 @@
 </details>
       <button data-room="1"><span>Gaming market intelligence</span><span>Python, SQL &amp; Tableau</span>↗</button>
       <button data-room="1"><span>Peer review automation</span><span>Google Apps Script</span>↗</button>
+    <details class="case"><summary><span>Bioprocessing intelligence</span><span>Next.js · PostgreSQL</span></summary><p>I standardized pricing across nine suppliers and created a five-level rubric to compare evidence for technical claims. The daily collection workflow runs in GitHub Actions.</p></details>
+    <details class="case"><summary><span>Cyclone classification</span><span>Python · CNN-BiLSTM</span></summary><p>I resized, rescaled and augmented INSAT-3D imagery to balance five cyclone classes. Our model achieved 98% accuracy in the study presented at an IEEE conference.</p></details>
+    <details class="case"><summary><span>Ways of Seeing</span><span>Canvas · JavaScript</span></summary><p>The mosaic mirrors a slice of polygons and curved shapes around its center. The map reuses the same 19 buttons from the dot grid, moving them between two layouts as you scroll. Playwright and axe check the gallery at three widths.</p><a href="https://github.com/sbabu-cmd/ways-of-seeing" target="_blank" rel="noopener">Inspect the source ↗</a></details>
     </div>
     <h2 tabindex="-1" id="experience">Experience</h2>
     <div class="rows">
@@ -118,7 +122,7 @@
      <section><h3>Lumnus Consulting</h3><p>I rebuilt the web portal and used SQL and Supabase to screen applications for The Shores Fund.</p></section>
     </div>
     <h2>Technical skills</h2>
-    <div class="skills">
+    <p>Select a skill to see where I used it.</p><div id="constellation"></div><p id="examples" role="status"></p><div class="skills">
       <details open><summary>Languages &amp; web</summary>Python, SQL, Java, C++ (Arduino), JavaScript, TypeScript, HTML, CSS</details>
       <details open><summary>Frameworks &amp; APIs</summary>React, Next.js, Node.js, REST APIs, Google Apps Script</details>
       <details open><summary>Data &amp; visualization</summary>Tableau, Power BI, pandas, NumPy, Matplotlib, PostgreSQL, Supabase</details>
@@ -130,6 +134,7 @@
   <nav class="contact" aria-label="Professional links"><a target="_blank" rel="noopener" href="https://github.com/sbabu-cmd">GitHub ↗</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/sanmita-babu-2a05b8297/">LinkedIn ↗</a><button id="topLink">Back to top ↑</button></nav></section>
   <section class="panel" id="workPanel" aria-label="Selected work" hidden>
     <h2 tabindex="-1" id="workHeading">Selected work</h2>
+<nav class="links" aria-label="Full case studies"><button data-case="cornell">Cornell study ↗</button><button data-case="lumnus">Lumnus study ↗</button><button id="allWork">All projects ↗</button></nav>
     <div class="rows">
      <section><h3>Gaming market intelligence</h3><p>Role-playing games accounted for 27.4% of sales volume in Japan and 7.5% in North America in the December 2016 dataset. I used Python and SQL to prepare the data and Tableau to compare regions.<br><a target="_blank" rel="noopener" href="https://public.tableau.com/app/profile/sanmita.babu/viz/GamingIntelligence/01Overview_1">Explore Tableau ↗</a> · <a target="_blank" rel="noopener" href="https://github.com/sbabu-cmd/gaming-market-intelligence">View code ↗</a></p></section>
      <section><h3>Peer review automation</h3><p>I connected forms, validation and grading in Google Apps Script. A batch that took an hour now takes 15 minutes.</p></section>
