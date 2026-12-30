@@ -30,10 +30,10 @@
       >Sanmita Babu</strong
     >
     <nav aria-label="Portfolio">
-      <button id="aboutButton">About</button
-      ><button id="parksButton">Parks</button
+      <button id="aboutButton">Experience</button
+      ><button id="parksButton">Proximity</button
       ><button id="workButton">Work</button
-      ><a href="https://github.com/sbabu-cmd">GitHub ↗</a>
+      ><a target="_blank" rel="noopener" href="https://github.com/sbabu-cmd">GitHub ↗</a>
     </nav>
   </header>
   <main>
@@ -61,12 +61,40 @@
       ><button aria-label="Next" id="nextExhibit">→</button>
     </nav>
   </footer>
-  <dialog aria-labelledby="dialogTitle">
-    <button aria-label="Close" id="closeDialog">×</button>
-    <section></section>
-  </dialog>
-
-  <section id="atlas" aria-labelledby="parksHeading">
+  <section id="homePanel" class="panel" aria-label="Experience and profiles">
+    <h2 class="sr">Profiles</h2>
+    <div class="profiles">
+      <a href="https://github.com/sbabu-cmd" target="_blank" rel="noopener">
+        <strong>GitHub ↗</strong><span>@sbabu-cmd</span>
+        <h3>gaming-market-intelligence</h3>
+        <p>16,715 game releases, 10 SQL queries and four Tableau dashboards.</p>
+        <em>Python · SQL · Tableau</em>
+      </a>
+      <a href="https://www.linkedin.com/in/sanmita-babu-2a05b8297/" target="_blank" rel="noopener">
+        <strong>LinkedIn ↗</strong><span>Sanmita Babu</span>
+        <h3>UC San Diego</h3>
+        <p>Cognitive Science · Computer Science minor</p>
+        <em>LevelShift · UCSD Engineering · Lumnus Consulting</em>
+      </a>
+    </div>
+    <h2 tabindex="-1" id="experience">Experience</h2>
+    <div class="rows">
+     <section><h3>LevelShift</h3><p>As a digital workspace intern, I interviewed staff and designed a SharePoint hub for 14 Cornell Lab of Ornithology centers. I also built Python pipelines to give coding agents access to engineering records.</p></section>
+     <section><h3>UC San Diego</h3><p>I automated peer review grading for Mechanical and Aerospace Engineering courses. Google Apps Script checks submissions, calculates grades and sends emails.</p></section>
+     <section><h3>Bioprocessing research</h3><p>I built a Next.js dashboard that compares 37 products from nine suppliers. A Linux workflow checks prices daily and stores them in PostgreSQL.</p></section>
+     <section><h3>Lumnus Consulting</h3><p>I rebuilt the web portal and used SQL and Supabase to screen applications for The Shores Fund.</p></section>
+    </div>
+    <button class="jump" data-room="1">Explore projects in Closure ←</button>
+  </section>
+  <section class="panel" id="workPanel" aria-label="Selected work" hidden>
+    <h2 tabindex="-1" id="workHeading">Selected work</h2>
+    <div class="rows">
+     <section><h3>Gaming market intelligence</h3><p>Role-playing games accounted for 27.4% of sales volume in Japan and 7.5% in North America in the December 2016 dataset. I used Python and SQL to prepare the data and Tableau to compare regions.<br><a target="_blank" rel="noopener" href="https://public.tableau.com/app/profile/sanmita.babu/viz/GamingIntelligence/01Overview_1">Explore Tableau ↗</a> · <a target="_blank" rel="noopener" href="https://github.com/sbabu-cmd/gaming-market-intelligence">View code ↗</a></p></section>
+     <section><h3>Peer review automation</h3><p>I connected forms, validation and grading in Google Apps Script. A batch that took an hour now takes 15 minutes.</p></section>
+     <section><h3>Project Flyway</h3><p>At LevelShift I designed a SharePoint hub for Cornell Lab staff. Search time dropped from over 15 minutes to under two. For LevelShift’s engineering hub I wrote Python REST API clients with pagination, retries and 36 automated tests.</p></section>
+    </div>
+  </section>
+  <section id="atlas" hidden aria-labelledby="parksHeading">
     <small>Field notes</small>
     <h2 id="parksHeading" tabindex="-1">National parks</h2>
     <p>

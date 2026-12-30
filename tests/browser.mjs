@@ -49,9 +49,8 @@ try {
     await key("Tab");
     assert.equal(await focus(), "aboutButton");
     await key("Enter");
-    await page.getByRole("dialog", { name: "About me" }).waitFor();
-    await key("Escape");
-    assert.equal(await focus(), "aboutButton");
+    assert.equal(await focus(),"experience");
+    await page.evaluate(()=>scrollTo(0,0));
     await page.locator("canvas").focus();
     await page.mouse.move(30, 300);
     await page.locator("canvas").hover();
@@ -66,6 +65,7 @@ try {
     await audit();
     await page.locator("#parksButton").focus();
     await key("Enter");
+    await page.locator("#more").focus();await key("Enter");
     assert.equal(await focus(), "parksHeading");
     await page.waitForSelector("#land.mapped");
     await key("Tab");

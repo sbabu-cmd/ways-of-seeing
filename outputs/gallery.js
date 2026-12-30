@@ -3,18 +3,15 @@ const rooms = [
     "Kaleidoscope",
     "Ways of <br>Seeing",
     "I’m Sanmita. I study cognitive science with a minor in computer science at UC San Diego.",
-    "Meet me",
+    "Experience",
     matchMedia("(pointer: coarse)").matches
       ? "Drag to twist"
       : "Hover to twist · drag on touch",
-    "About me",
-    "I like figuring out where people lose time, then building tools to give some of it back.",
-    "Away from my laptop, I’m usually listening to music, trying a new recipe or planning a hike.",
   ],
   [
     "Closure",
     "In the <br>gaps",
-    "Can you see the triangle? Your mind fills in edges I never drew. Press any circle to break the illusion and uncover a project.",
+    "Can you see the triangle? Your mind fills in edges that were never there. Press any circle to break the illusion and uncover a project.",
     "Selected work",
     "Pick a circle · press again to reset",
     "Selected work",
@@ -34,22 +31,19 @@ const rooms = [
   ],
 ];
 const canvas = document.querySelector("canvas"),
-  ctx = canvas.getContext("2d"),
-  dialog = document.querySelector("dialog");
+  ctx = canvas.getContext("2d");
 let room = 0,
   t = 0,
   start;
-function show(i) {
-  let [, , , , , heading, ...notes] = rooms[i];
-  dialog.querySelector("section").innerHTML =
-    '<h2 id="dialogTitle">' +
-    heading +
-    "</h2>" +
-    notes.map((x) => "<p>" + x + "</p>").join("") +
-    '<a href="https://github.com/sbabu-cmd">GitHub ↗</a>';
-  dialog.showModal();
+function goTo(el){
+ el.focus({preventScroll:true})
+ el.scrollIntoView({behavior:motion(),block:"start"})
 }
-
+function goRoom(i){
+ selectRoom(i)
+ backToGallery()
+}
+document.querySelectorAll("[data-room]").forEach(b=>b.onclick=()=>goRoom(+b.dataset.room))
 const intro = document.querySelector("article");
 const peek = document.createElement("div");
 peek.className = "peek";
@@ -148,6 +142,13 @@ function selectRoom(i) {
   }
   follow();
   room = (i + 3) % 3;
+  homePanel.hidden=room!==0
+  workPanel.hidden=room!==1
+  atlas.hidden=room!==2
+  fieldNotes.hidden=room!==2
+  document.querySelector("footer").inert=false
+  document.querySelector("footer").style.opacity=figure.style.opacity=1
+  if(room!==2)dismiss.click()
   cancelAnimationFrame(spin);
   opening = 0;
   active = -1;
@@ -171,8 +172,8 @@ function selectRoom(i) {
   desc.textContent = text;
   hint.textContent =
     reduced.matches && !room ? "Tap or press Space to turn" : instruction;
-  more.innerHTML = action + (room === 2 ? " ↓" : " ↗");
-  more.onclick = room === 2 ? visit : () => show(room);
+  more.innerHTML = action + " ↓";
+  more.onclick = room === 2 ? visit : () => goTo(room===0?experience:workHeading);
   Array.from(tabs.children).forEach((el, j) =>
     el.setAttribute("aria-current", j === room),
   );
@@ -409,7 +410,7 @@ canvas.onpointerup = (e) => {
 };
 document.onkeydown = (e) => {
   if (
-    dialog.open ||
+    e.target.closest(".panel") ||
     e.target.tagName === "SELECT" ||
     scrollY > innerHeight * 0.6
   )
@@ -696,6 +697,7 @@ addEventListener("resize", positionNote);
 
 // The grid and the map share a single set of buttons.
 function positionPins() {
+  if(room!==2)return;
   const source = canvas.getBoundingClientRect(),
     dest = land.getBoundingClientRect();
   const end = Math.max(
@@ -775,17 +777,17 @@ function backToGallery() {
   titleText.focus({ preventScroll: true });
   scrollTo({ top: 0, behavior: motion() });
 }
-selectRoom(0);
+selectRoom(location.hash==="#atlas"?2:0);
 positionPins();
 
 document.getElementById("aboutButton").onclick = function () {
-  show(0);
+  if(room!==0)selectRoom(0);goTo(experience);
 };
 document.getElementById("parksButton").onclick = function () {
-  visit();
+  goRoom(2);
 };
 document.getElementById("workButton").onclick = function () {
-  show(1);
+  goRoom(1);
 };
 document.getElementById("fieldNotes").onclick = function () {
   visit();
@@ -795,9 +797,6 @@ document.getElementById("previousExhibit").onclick = function () {
 };
 document.getElementById("nextExhibit").onclick = function () {
   selectRoom(room - 1);
-};
-document.getElementById("closeDialog").onclick = function () {
-  this.parentNode.close();
 };
 document.getElementById("previousPark").onclick = function () {
   choose(current - 1);

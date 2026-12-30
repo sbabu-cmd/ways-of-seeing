@@ -6,8 +6,7 @@ function check(ok) {
 }
 check(tabs.children.length === 3);
 check(
-  desc.textContent.includes("minor in computer science") &&
-    !rooms[0][6].includes("minor"),
+  desc.textContent.includes("minor in computer science"),
 );
 const proximity = tabs.children[2];
 proximity.dispatchEvent(
@@ -34,9 +33,7 @@ for (let i = 0; i < 3; i++) {
     check(more.onclick === visit);
     continue;
   }
-  more.click();
-  check(dialog.open && dialog.innerText.includes(rooms[i][5]));
-  dialog.close();
+  check(atlas.hidden && ![homePanel,workPanel][i].hidden);
 }
 selectRoom(3);
 check(room === 0);
