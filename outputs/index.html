@@ -27,22 +27,24 @@
       >
         <path d="M2 16Q26 -12 50 16Q26 44 2 16Z" />
         <circle cx="26" cy="16" r="10" />
-        <circle cx="26" cy="16" r="5" fill="#bd472a" stroke="none" /></svg
+        <circle id="pupil" cx="26" cy="16" r="5" fill="#bd472a" stroke="none" /></svg
       >Sanmita Babu</strong
     >
     <nav aria-label="Portfolio">
       <button id="aboutButton">Experience</button
-      ><button id="parksButton">Proximity</button
-      ><button id="workButton">Work</button
+      ><button id="parksButton">Field notes</button
+      ><button id="workButton">Projects</button
       ><a target="_blank" rel="noopener" href="https://github.com/sbabu-cmd">GitHub ↗</a>
     </nav>
   </header>
   <main>
     <article>
+    <div id="signature">Sanmita Babu</div>
       
       <h1 tabindex="-1" aria-live="polite" id="titleText"></h1>
       <p id="desc"></p>
       <button id="more"></button>
+    <div class="quick"><button data-room="1">Selected work ↗</button><a href="https://www.linkedin.com/in/sanmita-babu-2a05b8297/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </article>
     <figure>
       <canvas role="button"
@@ -63,20 +65,10 @@
     </nav>
   </footer>
   <section id="homePanel" class="panel" aria-label="Experience and profiles">
-    <h2 class="sr">Profiles</h2>
-    <div class="profiles">
-      <a href="https://github.com/sbabu-cmd" target="_blank" rel="noopener">
-        <strong>GitHub ↗</strong><span>@sbabu-cmd</span>
-        <h3>gaming-market-intelligence</h3>
-        <p>16,715 game releases, 10 SQL queries and four Tableau dashboards.</p>
-        <em>Python · SQL · Tableau</em>
-      </a>
-      <a href="https://www.linkedin.com/in/sanmita-babu-2a05b8297/" target="_blank" rel="noopener">
-        <strong>LinkedIn ↗</strong><span>Sanmita Babu</span>
-        <h3>UC San Diego</h3>
-        <p>Cognitive Science · Computer Science minor</p>
-        <em>LevelShift · UCSD Engineering · Lumnus Consulting</em>
-      </a>
+    <h2 id="indexHeading">Selected work</h2>
+    <div class="index">
+      <button data-room="1"><span>Gaming market intelligence</span><span>Python, SQL &amp; Tableau</span>↗</button>
+      <button data-room="1"><span>Peer review automation</span><span>Google Apps Script</span>↗</button>
     </div>
     <h2 tabindex="-1" id="experience">Experience</h2>
     <div class="rows">
@@ -95,7 +87,7 @@
       <details open><summary>Product &amp; delivery</summary>Agile, Scrum, Jira, Confluence, Figma, SharePoint, Power Automate</details>
     </div>
     <button class="jump" data-room="1">Explore projects in Closure ←</button>
-  </section>
+  <nav class="contact" aria-label="Professional links"><a target="_blank" rel="noopener" href="https://github.com/sbabu-cmd">GitHub ↗</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/sanmita-babu-2a05b8297/">LinkedIn ↗</a><button id="topLink">Back to top ↑</button></nav></section>
   <section class="panel" id="workPanel" aria-label="Selected work" hidden>
     <h2 tabindex="-1" id="workHeading">Selected work</h2>
     <div class="rows">

@@ -2,7 +2,7 @@ const rooms = [
   [
     "Kaleidoscope",
     "Ways of <br>Seeing",
-    "I’m Sanmita. I study cognitive science with a minor in computer science at UC San Diego.",
+    "I study cognitive science with a minor in computer science at UC San Diego. I build web interfaces and data tools for research teams and classrooms.",
     "Experience",
     matchMedia("(pointer: coarse)").matches
       ? "Drag to twist"
@@ -69,7 +69,7 @@ function previewExhibit(i) {
 }
 rooms.forEach(([name], i) => {
   let btn = document.createElement("button");
-  btn.innerHTML = name;
+  btn.innerHTML = name+'<span class="sub">'+["About","Projects","Field notes"][i]+'</span>';
   btn.onpointerenter = (e) => {
     if (e.pointerType === "mouse") previewExhibit(i);
   };
@@ -824,3 +824,6 @@ document.getElementById("nextPark").onclick = function () {
 document.getElementById("returnToGallery").onclick = function () {
   backToGallery();
 };
+
+topLink.onclick=backToGallery
+document.querySelectorAll(".index button").forEach((b,i)=>b.onclick=()=>{goRoom(1);openWork(2-i)})
