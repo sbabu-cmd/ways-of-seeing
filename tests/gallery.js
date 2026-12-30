@@ -5,6 +5,13 @@ function check(ok) {
   }
 }
 check(tabs.children.length === 3);
+check(atlas.hidden && homePanel.querySelectorAll(".skills details").length===6);
+check([...document.links].every(link=>link.target==="_blank" && link.rel.includes("noopener")));
+scrollTo(0, 500);
+positionPins();
+check(Math.abs(canvas.getBoundingClientRect().left+canvas.getBoundingClientRect().width/2-innerWidth/2)<3);
+scrollTo(0,0);
+positionPins();
 check(
   desc.textContent.includes("minor in computer science"),
 );
@@ -49,6 +56,7 @@ selectRoom(1);
 targets.forEach((b, i) => {
   b.click();
   check(active === i && !project.hidden);
+  check(i===2 ? project.querySelector("img").src.endsWith("markets.webp") : project.querySelectorAll(".metric").length===3);
   b.click();
   check(project.hidden);
 });
