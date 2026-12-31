@@ -891,3 +891,14 @@ figure{width:min(80%,375px)}#tabs button{font-size:16px}
 body[data-exhibit="0"] figure:after{background-image:radial-gradient(circle closest-side,transparent calc(var(--ring,0%) - 1px),#faf7ee var(--ring,0%),transparent calc(var(--ring,0%) + 1px)),url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.73' numOctaves='3'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0H200V200H0Z'/%3E%3C/svg%3E");background-size:100% 100%,190px;mix-blend-mode:normal;opacity:.38;bottom:44px}
 #readStudy{margin-top:8px}
 @media(max-width:515px){header nav{flex-wrap:wrap;gap:0 10px}header nav button,header nav a{font-size:12px}header nav a:last-child{display:none}}
+.featureGrid{display:grid;grid-template-columns:1fr 1.2fr;gap:4%;align-items:center}
+.featureGrid img{width:100%;border-radius:12px;border:1px solid #203e3333}
+.featureGrid h3{margin:0 0 14px}
+.bench{background:#e8ebde;padding:30px;margin:32px 0 18px;border-radius:16px}
+#scores div{display:grid;grid-template-columns:105px 1fr 56px;gap:8px;align-items:center;margin:10px 0;font:14px Arial;font-variant-numeric:tabular-nums}
+#scores meter{width:100%;height:20px}
+#scores meter::-webkit-meter-optimum-value{background:#396453}
+#scores div:first-child meter::-webkit-meter-optimum-value{background:#b64329}
+#toggleMetric{display:block;width:auto;font-size:16px;color:#96371e;padding:8px 0;border:0;text-decoration:underline}
+.case .limit{font-size:15px;max-width:80ch}
+@media(max-width:800px){.featureGrid{grid-template-columns:100%;gap:22px}.bench{padding:16px}#scores div{font-size:13px;grid-template-columns:92px 1fr 48px}}

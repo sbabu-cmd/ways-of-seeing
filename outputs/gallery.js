@@ -871,8 +871,8 @@ for(const [category,files] of Object.entries(folders)){
  }
  tree.append(folder)
 }
-const archive=[...document.querySelector('.index').children]
-const categories=['Product Research','Product Engineering','Data Research','Engineering','Data Product','Research Data','Engineering Product']
+const archive=[...document.querySelector('.index').children].slice(1).concat(gamescope)
+const categories=['Product Research','Product Engineering','Product Data Research','Product Engineering','Data Product','Research Data','Engineering Product','Product Engineering Data']
 function filterProjects(category){
  archive.forEach((entry,i)=>entry.hidden=category!=='All'&&!categories[i].includes(category))
  Array.from(filters.children).forEach(btn=>btn.setAttribute('aria-pressed',btn.textContent===category))
@@ -895,7 +895,7 @@ function openIndex(id){
 seeIndex.onclick=allWork.onclick=()=>openIndex()
 document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>openIndex(b.dataset.case))
 const evidence={
- Python:[2,5],SQL:[2,4],Tableau:[2],JavaScript:[3,6],TypeScript:[1,4],React:[1,4],"REST APIs":[0],"GitHub Actions":[4,6],"Machine learning":[5]
+ Python:[7,2,5],SQL:[7,2,4],Tableau:[2],JavaScript:[3,6],TypeScript:[1,4],React:[1,4],"REST APIs":[0],"GitHub Actions":[4,6],"Machine learning":[5]
 }
 for(const [skill,ids] of Object.entries(evidence)){
  const button=document.createElement('button')
@@ -920,3 +920,16 @@ canvas.addEventListener("pointermove",e=>{
  figure.style.setProperty("--ring",ring===null?"0%":[32,65,95][ring]+"%")
 })
 canvas.addEventListener("pointerleave",()=>{figure.style.setProperty("--ring","0%");if(!room&&!reduced.matches)hint.textContent=rooms[0][4]})
+const rankings=[["Keyword",.570,19.46],["BM25",.431,.23],["MiniLM",.297,1.98],["Rank fusion",.384,2.26],["Cross-encoder",.509,236.67]]
+function compareSpeed(speed){
+ readout.textContent=speed?"Warm p95 latency in milliseconds, lower is better. BM25 was fastest in this local test.":"Ranking quality (nDCG@10), higher is better. The score rewards putting known matches near the top."
+ toggleMetric.textContent=speed?"Compare quality →":"Compare speed →"
+ scores.replaceChildren()
+ for(const [name,quality,ms] of rankings){
+ const line=document.createElement("div")
+ line.innerHTML='<span>'+name+'</span><meter min="0" max="'+(speed?240:1)+'" value="'+(speed?ms:quality)+'" aria-label="'+name+'"></meter><span>'+(speed?ms.toFixed(2):quality.toFixed(3))+'</span>'
+ scores.append(line)
+ }
+ toggleMetric.onclick=()=>compareSpeed(!speed)
+}
+compareSpeed(false)

@@ -67,7 +67,18 @@
   <section id="homePanel" class="panel" aria-label="Experience and profiles">
     <h2 tabindex="-1" id="indexHeading">Selected work</h2>
     <nav id="filters" aria-label="Filter selected work"></nav>
-<div class="index">
+<div class="index"><details class="case feature" id="gamescope" open>
+<summary><span>GameScope</span><span>Product strategy · Search &amp; ML</span></summary>
+<div class="featureGrid">
+<div><h3>When does a smarter search actually help?</h3>
+<p>I compared five ways to rank 3,000 Steam games. On 24 handpicked searches, simple keyword matching placed known games higher than the neural models did.</p>
+<p>I’d start with keyword search and offer “Played together” separately. Finding a similar puzzle game and finding what friends play are different requests.</p>
+<a href="https://gamescope-discovery.vercel.app" target="_blank" rel="noopener">Try GameScope ↗</a> · <a href="https://github.com/sbabu-cmd/gaming-market-intelligence/blob/main/docs/product.md" target="_blank" rel="noopener">Product brief ↗</a>
+</div><img src="gamescope.webp" alt="GameScope discovery interface with game search and recommendation controls"></div>
+<div class="featureGrid bench"><div><h3>Compare the trade-offs</h3><p id="readout" aria-live="polite"></p><button id="toggleMetric">Compare speed →</button></div><div id="scores"></div></div>
+<p class="limit">These offline queries had known targets. To learn whether explanations help players save useful recommendations, I’d run a pilot with players. <a target="_blank" rel="noopener" href="https://github.com/sbabu-cmd/gaming-market-intelligence/blob/main/reports/gamescope.md">Benchmark &amp; limitations ↗</a></p>
+</details>
+
 <details id="cornell" class="case">
 <summary><span>Cornell Lab of Ornithology</span><span>User research · SharePoint</span></summary>
 <div class="spread">
@@ -108,8 +119,8 @@
 <div class="kit"><code>■ #171717</code><code>□ #ffffff</code><button id="variant">Learn more</button><select aria-label="Button variant" id="sampleState"><option>Default</option><option>Outline</option><option>Disabled</option></select>
 <a href="https://github.com/sbabu-cmd/Lumnus-website/blob/3fab7f3/app/components/ui/button.tsx" target="_blank" rel="noopener">Button source ↗</a></div>
 </details>
-      <button data-room="1"><span>Gaming market intelligence</span><span>Python, SQL &amp; Tableau</span>↗</button>
-      <button data-room="1"><span>Peer review automation</span><span>Google Apps Script</span>↗</button>
+<details class="case"><summary><span>Gaming market intelligence</span><span>Python · SQL · Tableau</span></summary><div class="featureGrid"><div><h3>Where should a publisher test an RPG?</h3><p>In a December 2016 dataset of 16,715 releases, RPGs accounted for 27.4% of units sold in Japan and 7.5% in North America. I’d test localization in Japan first and validate demand with current data before committing a budget.</p><a href="https://public.tableau.com/app/profile/sanmita.babu/viz/GamingIntelligence/01Overview_1" target="_blank" rel="noopener">View dashboards ↗</a></div><img src="markets.webp" alt="Tableau comparison of game sales by genre and market"></div></details>
+<details class="case"><summary><span>Peer review automation</span><span>Google Apps Script</span></summary><h3>60 minutes → 15 minutes per batch</h3><p>I automated form validation, grade calculations and email triggers for UC San Diego engineering courses serving 200+ students per quarter. The time savings refer to a grading batch, not each student.</p></details>
     <details class="case"><summary><span>Bioprocessing intelligence</span><span>Next.js · PostgreSQL</span></summary><p>I standardized pricing across nine suppliers and created a five-level rubric to compare evidence for technical claims. The daily collection workflow runs in GitHub Actions.</p></details>
     <details class="case"><summary><span>Cyclone classification</span><span>Python · CNN-BiLSTM</span></summary><p>I resized, rescaled and augmented INSAT-3D imagery to balance five cyclone classes. Our model achieved 98% accuracy in the study presented at an IEEE conference.</p></details>
     <details class="case"><summary><span>Ways of Seeing</span><span>Canvas · JavaScript</span></summary><p>The mosaic mirrors a slice of polygons and curved shapes around its center. The map reuses the same 19 buttons from the dot grid, moving them between two layouts as you scroll. Playwright and axe check the gallery at three widths.</p><a href="https://github.com/sbabu-cmd/ways-of-seeing" target="_blank" rel="noopener">Inspect the source ↗</a></details>
