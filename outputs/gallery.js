@@ -1,8 +1,8 @@
 const rooms = [
   [
     "Kaleidoscope",
-    "Ways of <br>Seeing",
-    "I study cognitive science with a minor in computer science. My projects range from helping researchers find documents to helping players find their next game.",
+    "Sanmita Babu",
+    "Cognitive science with a minor in computer science at UC San Diego, class of 2028.",
     "Experience",
     matchMedia("(pointer: coarse)").matches
       ? "Drag to twist"
@@ -139,6 +139,7 @@ function selectRoom(i) {
   follow();
   room = (i + 3) % 3;
   document.body.dataset.exhibit=room;
+  const homeControl=document.querySelector("header .return");if(homeControl)homeControl.disabled=room===0
   figure.style.transform=canvas.style.transform=hint.style.opacity=""
   homePanel.hidden=room!==0
   workPanel.hidden=room!==1
@@ -804,7 +805,7 @@ selectRoom(location.hash==="#atlas"?2:0);
 positionPins();
 
 document.getElementById("aboutButton").onclick = function () {
-  if(room!==0)selectRoom(0);goTo(experience);
+  if(room!==0)selectRoom(0);jobs.open=true;goTo(experience);
 };
 document.getElementById("parksButton").onclick = function () {
   goRoom(2);
@@ -892,7 +893,7 @@ function openIndex(id){
  detail.open=true
  goTo(detail.querySelector('summary'))
 }
-seeIndex.onclick=allWork.onclick=()=>openIndex()
+allWork.onclick=()=>openIndex()
 document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>openIndex(b.dataset.case))
 const evidence={
  Python:[7,2,5],SQL:[7,2,4],Tableau:[2],JavaScript:[3,6],TypeScript:[1,4],React:[1,4],"REST APIs":[0],"GitHub Actions":[4,6],"Machine learning":[5]
@@ -934,11 +935,21 @@ function compareSpeed(speed){
 }
 compareSpeed(false)
 
-featured.onclick=()=>openIndex("gamescope")
+featured.onclick=()=>goRoom(1)
 
 // Leave a quieter area for reading the project archive.
 function adjustPaper(){
- document.body.style.setProperty("--paper-ink",Math.max(.09,.16-.07*scrollY/Math.max(1,innerHeight*.68)))
+ document.body.style.setProperty("--paper-ink",Math.max(.015,.16-.145*scrollY/Math.max(1,innerHeight*.68)))
 }
 adjustPaper()
 window.addEventListener("scroll",adjustPaper,{passive:true})
+
+skillsLink.onclick=()=>{toolshelf.open=true;goTo(skillTitle)}
+const brand=document.querySelector("header strong")
+const homeButton=document.createElement("button")
+homeButton.className="return"
+homeButton.setAttribute("aria-label","Return to Ways of Seeing")
+homeButton.onclick=()=>goRoom(0)
+homeButton.append(...brand.childNodes)
+brand.append(homeButton)
+homeButton.disabled=room===0

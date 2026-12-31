@@ -17,6 +17,7 @@
   <meta name="twitter:image" content="https://sanmitababu.vercel.app/share.jpg" />
   <link rel="icon" href="eye.svg" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="directory.css">
   <header>
     <strong
       ><svg
@@ -28,24 +29,22 @@
         <path d="M2 16Q26 -12 50 16Q26 44 2 16Z" />
         <circle cx="26" cy="16" r="10" />
         <circle id="pupil" cx="26" cy="16" r="5" fill="#bd472a" stroke="none" /></svg
-      >Sanmita Babu</strong
+      >Ways of Seeing</strong
     >
-    <nav aria-label="Portfolio">
-      <button id="aboutButton">Experience</button
-      ><button id="workButton">Projects</button
-      ><button id="parksButton">Field notes</button
-      ><a href="./Sanmita-Babu.pdf" target="_blank" rel="noopener">Résumé PDF ↗</a><a target="_blank" rel="noopener" href="https://github.com/sbabu-cmd">GitHub ↗</a>
-    </nav>
+    <nav aria-label="Portfolio"><button id="aboutButton">Experience</button><a href="./Sanmita-Babu.pdf" target="_blank" rel="noopener">Résumé ↗</a><a target="_blank" rel="noopener" href="mailto:sbabu@ucsd.edu">sbabu@ucsd.edu</a></nav>
   </header>
   <main>
     <article>
-    <div id="signature">Sanmita Babu  ·  UC San Diego ’28</div>
-      
       <h1 tabindex="-1" aria-live="polite" id="titleText"></h1>
       <p id="desc"></p>
-      <div class="lead"><button id="featured">GameScope <span>5 search methods · 24 queries</span> ↘</button></div>
-<button id="more"></button>
-    <div class="quick"><button id="seeIndex">Selected work ↓</button><a href="https://www.linkedin.com/in/sanmita-babu-2a05b8297/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="mail" target="_blank" rel="noopener" href="mailto:sbabu@ucsd.edu">sbabu@ucsd.edu</a></div>
+      <nav id="directory" aria-label="Explore">
+        <button id="workButton"><span>✳</span>Projects</button>
+        <button id="featured"><span>◈</span>Experiments</button>
+        <button id="skillsLink"><span>✣</span>Toolkit</button>
+        <button id="parksButton"><span>⌁</span>Field notes</button>
+      </nav>
+      <button id="more"></button>
+      <div class="social"><a target="_blank" rel="noopener" href="https://github.com/sbabu-cmd">GitHub ↗</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/sanmita-babu-2a05b8297/">LinkedIn ↗</a></div>
     </article>
     <figure>
       <canvas role="button"
@@ -68,7 +67,7 @@
   <section id="homePanel" class="panel" aria-label="Experience and profiles">
     <h2 tabindex="-1" id="indexHeading">Selected work</h2>
     <nav id="filters" aria-label="Filter selected work"></nav>
-<div class="index"><details class="case feature" id="gamescope" open>
+<div class="index"><details class="case feature" id="gamescope">
 <summary><span>GameScope</span><span>Product strategy · Search &amp; ML</span></summary>
 <div class="featureGrid">
 <div><h3>When does a smarter search actually help?</h3>
@@ -126,14 +125,14 @@
     <details class="case"><summary><span>Cyclone classification</span><span>Python · CNN-BiLSTM</span></summary><p>I resized, rescaled and augmented INSAT-3D imagery to balance five cyclone classes. Our model achieved 98% accuracy in the study presented at an IEEE conference.</p></details>
     <details class="case"><summary><span>Ways of Seeing</span><span>Canvas · JavaScript</span></summary><p>The mosaic mirrors a slice of polygons and curved shapes around its center. The map reuses the same 19 buttons from the dot grid, moving them between two layouts as you scroll. Playwright and axe check the gallery at three widths.</p><a href="https://github.com/sbabu-cmd/ways-of-seeing" target="_blank" rel="noopener">Inspect the source ↗</a></details>
     </div>
-    <h2 tabindex="-1" id="experience">Experience</h2>
+    <details class="chapter" id="jobs"><summary id="experience">Experience</summary>
     <div class="rows">
      <section><h3>LevelShift</h3><p>As a digital workspace intern, I interviewed staff and designed a SharePoint hub for 14 Cornell Lab of Ornithology centers. I also built Python pipelines to give coding agents access to engineering records.</p></section>
      <section><h3>UC San Diego</h3><p>I automated peer review grading for Mechanical and Aerospace Engineering courses. Google Apps Script checks submissions, calculates grades and sends emails.</p></section>
      <section><h3>Bioprocessing research</h3><p>I built a Next.js dashboard that compares 37 products from nine suppliers. A GitHub Actions workflow on Linux checks prices daily and stores them in PostgreSQL.</p></section>
      <section><h3>Lumnus Consulting</h3><p>I rebuilt the web portal and used SQL and Supabase to screen applications for The Shores Fund.</p></section>
     </div>
-    <h2>Technical skills</h2>
+    </details><details class="chapter" id="toolshelf"><summary id="skillTitle">Technical skills</summary>
     <p>Select a skill to see where I used it.</p><div id="constellation"></div><p id="examples" role="status"></p><div class="skills">
       <details open><summary>Languages &amp; web</summary>Python, SQL, Java, C++ (Arduino), JavaScript, TypeScript, HTML, CSS</details>
       <details open><summary>Frameworks &amp; APIs</summary>React, Next.js, Node.js, REST APIs, Google Apps Script</details>
@@ -142,7 +141,7 @@
       <details open><summary>Development tools</summary>Git, GitHub Actions, Linux, pytest, Vercel, Claude, Codex</details>
       <details open><summary>Product &amp; delivery</summary>Agile, Scrum, Jira, Confluence, Figma, SharePoint, Power Automate</details>
     </div>
-    <button class="jump" data-room="1">Explore projects in Closure ←</button>
+    </details><button class="jump" data-room="1">Explore projects in Closure ←</button>
   <nav class="contact" aria-label="Professional links"><a target="_blank" rel="noopener" href="https://github.com/sbabu-cmd">GitHub ↗</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/sanmita-babu-2a05b8297/">LinkedIn ↗</a><a href="mailto:sbabu@ucsd.edu" target="_blank" rel="noopener">sbabu@ucsd.edu ↗</a><button id="topLink">Back to top ↑</button></nav></section>
   <section class="panel" id="workPanel" aria-label="Selected work" hidden>
     <h2 tabindex="-1" id="workHeading">Selected work</h2>

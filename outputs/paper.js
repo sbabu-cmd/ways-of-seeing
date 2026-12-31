@@ -9,7 +9,7 @@
  const w=innerWidth,h=innerHeight,r=Math.min(devicePixelRatio,2)
  sheet.width=w*r;sheet.height=h*r
  pen.scale(r,r)
- const mode=new URLSearchParams(location.search).get("paper")||"contours"
+ const mode=new URLSearchParams(location.search).get("paper")||"horizon"
  document.body.dataset.paper=mode
  const narrow=w<800
  const size=Math.min(w,h)
@@ -35,6 +35,26 @@
  pen.stroke()
  }
  pen.restore()
+ }
+ if(mode==="horizon"){
+ // The ridges are drawn from the edge inwards, leaving the mosaic clear.
+ const ridge=(level,amp,color,ink,phase)=>{
+  for(let i=0;i<=58;i++){
+   const t=i/58
+   pen.beginPath()
+   for(let j=0;j<=240;j++){
+    const x=j/240
+    const y=level+amp*(.57*Math.sin(x*6+phase)+.27*Math.sin(x*12+phase-t)+.18*Math.cos(x*17+t*3))+.20*t
+    pen.lineTo(x*w,y*h)
+   }
+   if(i===0){pen.lineTo(w,h);pen.lineTo(0,h);pen.closePath();pen.fillStyle=color;pen.fill()}
+   pen.strokeStyle=ink;pen.lineWidth=i%6===0?1.3:.65;pen.stroke()
+  }
+ }
+ ridge(.929,.086,'#e9c49c','#b578495c',-2.05)
+ ridge(.956,.071,'#b3bda1','#45624c80',-.4)
+ ridge(1,.083,'#618271','#1f433e91',.66)
+ return
  }
  if(mode==="silk"){
   for(let i=0;i<110;i++){
