@@ -2,7 +2,7 @@ const rooms = [
   [
     "Kaleidoscope",
     "Ways of <br>Seeing",
-    "I study cognitive science with a minor in computer science at UC San Diego. I build web interfaces and data tools for research teams and classrooms.",
+    "I study cognitive science with a minor in computer science. My projects range from helping researchers find documents to helping players find their next game.",
     "Experience",
     matchMedia("(pointer: coarse)").matches
       ? "Drag to twist"
@@ -810,7 +810,7 @@ document.getElementById("parksButton").onclick = function () {
   goRoom(2);
 };
 document.getElementById("workButton").onclick = function () {
-  goRoom(1);
+  openIndex();
 };
 document.getElementById("fieldNotes").onclick = function () {
   visit();
@@ -933,3 +933,5 @@ function compareSpeed(speed){
  toggleMetric.onclick=()=>compareSpeed(!speed)
 }
 compareSpeed(false)
+
+featured.onclick=()=>openIndex("gamescope")
