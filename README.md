@@ -1,10 +1,10 @@
 # Ways of Seeing
 
-[Open the live portfolio](https://sbabu-cmd.github.io/ways-of-seeing/)
+[Open the live portfolio](https://sanmitababu.vercel.app/)
 
 I’m Sanmita Babu. This is a small interactive museum about perception, my projects and the places I like to explore.
 
-[![Ways of Seeing homepage with an interactive kaleidoscope](outputs/preview.webp)](https://sbabu-cmd.github.io/ways-of-seeing/)
+[![Ways of Seeing homepage with an interactive kaleidoscope](outputs/preview.webp)](https://sanmitababu.vercel.app/)
 
 - **Kaleidoscope** — Move the pointer or drag to turn the mosaic.
 - **Closure** — Select a circle to break the triangle illusion and reveal a project.
