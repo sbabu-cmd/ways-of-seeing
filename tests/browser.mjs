@@ -67,9 +67,9 @@ try {
     await key("Enter");
     assert.equal(await focus(),"experience");
     await page.evaluate(()=>scrollTo(0,0));
-    await page.locator("canvas").focus();
+    await page.locator("main canvas").focus();
     await page.mouse.move(30, 300);
-    await page.locator("canvas").hover();
+    await page.locator("main canvas").hover();
     assert.equal(await page.evaluate(() => t), 0);
     await key("Enter");
     assert.notEqual(await page.evaluate(() => t), 0);
