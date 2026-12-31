@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ways of Seeing · Paper studies</title>
+<style>body{margin:0;background:#203e33;color:#fffaf0;font:15px system-ui;display:flex;flex-direction:column;height:100dvh}nav{display:flex;gap:8px;padding:10px;justify-content:center;align-items:center}button{border:1px solid #fff6;border-radius:30px;color:inherit;background:none;font:inherit;padding:9px 18px;cursor:pointer}button[aria-pressed=true]{background:#fffaf0;color:#203e33}iframe{border:0;flex:1;width:100%;background:#faf5e7}strong{margin-right:20px}@media(max-width:650px){strong{display:none}nav{gap:5px}button{padding:9px 8px;font-size:13px}}</style>
+<nav aria-label="Background"><strong>Paper studies</strong><button data-id="contours">Contours</button><button data-id="silk">Silk</button><button data-id="orbit">Orbit</button><button data-id="dot">Halftone</button></nav>
+<iframe title="Portfolio preview"></iframe>
+<script>
+const controls=document.querySelectorAll("button")
+controls.forEach(button=>button.onclick=()=>{
+ controls.forEach(b=>b.setAttribute("aria-pressed",b===button))
+ document.querySelector("iframe").src="index.html?paper="+button.dataset.id
+})
+controls[0].click()
+</script></html>

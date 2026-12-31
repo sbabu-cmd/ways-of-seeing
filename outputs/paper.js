@@ -9,6 +9,8 @@
  const w=innerWidth,h=innerHeight,r=Math.min(devicePixelRatio,2)
  sheet.width=w*r;sheet.height=h*r
  pen.scale(r,r)
+ const mode=new URLSearchParams(location.search).get("paper")||"contours"
+ document.body.dataset.paper=mode
  const narrow=w<800
  const size=Math.min(w,h)
  function engraving(cx,cy,scale,angle,ink,bands,phase){
@@ -34,8 +36,31 @@
  }
  pen.restore()
  }
+ if(mode==="silk"){
+  for(let i=0;i<110;i++){
+   const t=i/109
+   pen.beginPath()
+   pen.moveTo(-10,h*(.74+.32*t))
+   pen.bezierCurveTo(.44*w,h*(1.16-.31*t),w*(.46+.28*t),h*(-.55+.9*t),w+10,h*(.08+.32*t))
+   pen.strokeStyle=i%5?"#426552":"#996031";pen.lineWidth=.9;pen.stroke()
+  }
+ }else if(mode==="orbit"){
+  pen.translate(w*(narrow?.5:.75),h*(narrow?.68:.43))
+  for(let i=0;i<38;i++){
+   pen.beginPath();pen.ellipse(0,0,size*.63,size*.38,i*Math.PI/38,0,Math.PI*2)
+   pen.strokeStyle=i%2?"#526958":"#a06b41";pen.lineWidth=.84;pen.stroke()
+  }
+  pen.setTransform(r,0,0,r,0,0)
+ }else if(mode==="dot"){
+  for(let y=4;y<h;y+=10)for(let x=4;x<w;x+=10){
+   const d=Math.hypot(x-w*.83,y-h*.51)
+   const radius=.48+1.35*(.5+.5*Math.cos(d/27+1.3*Math.sin(y/85)))
+   pen.fillStyle="#385849";pen.beginPath();pen.arc(x,y,radius,0,Math.PI*2);pen.fill()
+  }
+ }else{
  engraving(w*.95,h*(narrow?.54:.15),size*(narrow?.59:.73),-.84,"#97451e56",{80:"#e3a34018",69:"#d6824b22",49:"#db7f5540",33:"#bf492534"},1)
  engraving(-.04*w,h*.99,size*(narrow?.48:.5),-.46,"#31564565",{80:"#a3ae8e20",71:"#768f7233",48:"#4c725c44",32:"#2457445a"},3)
+ }
  const wash=pen.createRadialGradient(.2*w,h*.4,0,.2*w,h*.4,size*.59)
  wash.addColorStop(0,'#faf5e7ed');wash.addColorStop(1,'#faf5e700')
  pen.fillStyle=wash;pen.fillRect(0,0,w,h)
