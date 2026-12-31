@@ -938,7 +938,7 @@ featured.onclick=()=>openIndex("gamescope")
 
 // Leave a quieter area for reading the project archive.
 function adjustPaper(){
- document.body.style.setProperty("--paper-ink",Math.max(.16,1-scrollY/Math.max(1,innerHeight*.68)))
+ document.body.style.setProperty("--paper-ink",Math.max(.09,.16-.07*scrollY/Math.max(1,innerHeight*.68)))
 }
 adjustPaper()
 window.addEventListener("scroll",adjustPaper,{passive:true})
