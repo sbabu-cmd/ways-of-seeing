@@ -96,3 +96,11 @@ for (let i = 0; i < 19; i++) {
 replay.click();
 positionPins();
 check(room === 2 && note.hidden);
+check(gamescope.open && scores.children.length === 5);
+toggleMetric.click();
+check(scores.textContent.includes("236.67"));
+toggleMetric.click();
+filterProjects("Product");
+check(!gamescope.hidden && !archive[3].hidden && !archive[2].hidden);
+filterProjects("All");
+check(archive.every(item=>item.tagName==="DETAILS"&&!item.hidden));
