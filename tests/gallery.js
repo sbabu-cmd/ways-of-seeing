@@ -96,7 +96,7 @@ for (let i = 0; i < 19; i++) {
 replay.click();
 positionPins();
 check(room === 2 && note.hidden);
-check(gamescope.open && scores.children.length === 5);
+check(!gamescope.open && scores.children.length === 5);
 toggleMetric.click();
 check(scores.textContent.includes("236.67"));
 toggleMetric.click();

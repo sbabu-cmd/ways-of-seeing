@@ -79,7 +79,7 @@ try {
     await key("Enter");
     await page.locator("#project").waitFor();
     await audit();
-    await page.locator("#parksButton").focus();
+    await page.locator("#tabs button").nth(2).focus();
     await key("Enter");
     await page.locator("#more").focus();await key("Enter");
     assert.equal(await focus(), "parksHeading");
